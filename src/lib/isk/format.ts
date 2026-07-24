@@ -78,7 +78,7 @@ export function classifySearch(raw: string): SearchKind {
     // Otherwise the caller should try tx first, then block.
     return s.startsWith("0000") ? "hash" : "txid";
   }
-  if (/^T[1-9A-HJ-NP-Za-km-z]{25,40}$/.test(s)) return "address";
+  if (/^K[1-9A-HJ-NP-Za-km-z]{25,40}$/.test(s)) return "address";
   // bech32 segwit (e.g. isk1q…) — HRP + "1" + data chars from bech32 alphabet
   if (/^isk1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{6,100}$/i.test(s)) return "address";
   return "unknown";
