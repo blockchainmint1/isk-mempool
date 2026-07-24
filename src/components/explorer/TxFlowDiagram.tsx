@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import type { Tx } from "@/lib/txc/esplora";
-import { isOpReturn } from "@/lib/txc/omni";
-import { satsToTxc } from "@/lib/txc/format";
+import type { Tx } from "@/lib/isk/esplora";
+import { isOpReturn } from "@/lib/isk/omni";
+import { satsToTxc } from "@/lib/isk/format";
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
@@ -99,7 +99,7 @@ export function TxFlowDiagram({ tx }: { tx: Tx }) {
       <div className="flex items-center justify-between mb-3">
         <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Flow</div>
         <div className="text-[10px] font-mono text-muted-foreground">
-          {ins.length} in → {outs.length} out · {satsToTxc(totalOut)} TXC
+          {ins.length} in → {outs.length} out · {satsToTxc(totalOut)} ISK
         </div>
       </div>
       <svg
@@ -168,7 +168,7 @@ export function TxFlowDiagram({ tx }: { tx: Tx }) {
             style={{ cursor: "pointer" }}
             onClick={() => scrollToId(`vout-${o.idx}`)}
           >
-            <title>{`Output #${o.idx} — ${satsToTxc(o.value)} TXC`}</title>
+            <title>{`Output #${o.idx} — ${satsToTxc(o.value)} ISK`}</title>
           </rect>
         ))}
 
@@ -184,7 +184,7 @@ export function TxFlowDiagram({ tx }: { tx: Tx }) {
             style={{ cursor: "pointer" }}
             onClick={() => scrollToId(`vin-${v.idx}`)}
           >
-            <title>{`Input #${v.idx}${v.coinbase ? " — coinbase" : ` — ${satsToTxc(v.value)} TXC`}`}</title>
+            <title>{`Input #${v.idx}${v.coinbase ? " — coinbase" : ` — ${satsToTxc(v.value)} ISK`}`}</title>
           </rect>
         ))}
 
@@ -194,7 +194,7 @@ export function TxFlowDiagram({ tx }: { tx: Tx }) {
             {isCoinbase ? "coinbase" : `${ins.length} input${ins.length > 1 ? "s" : ""}`}
           </text>
           <text x={RIGHT_X} y={flagTop - 4} textAnchor="end">
-            {satsToTxc(totalOut)} TXC
+            {satsToTxc(totalOut)} ISK
           </text>
         </g>
       </svg>

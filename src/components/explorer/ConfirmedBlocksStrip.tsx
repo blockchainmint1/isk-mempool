@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { feeBucket, timeAgo } from "@/lib/txc/format";
-import type { BlockSummary } from "@/lib/txc/esplora";
+import { feeBucket, timeAgo } from "@/lib/isk/format";
+import type { BlockSummary } from "@/lib/isk/esplora";
 
 
 const FEE_VAR: Record<number, string> = {
@@ -61,7 +61,7 @@ export function ConfirmedBlocksStrip({ blocks, emptyLabel = "Waiting for blocksâ
                 </div>
                 {fees != null && (
                   <div className="text-[10px] mt-2 opacity-90">
-                    {(fees / 1e8).toFixed(4)} TXC
+                    {(fees / 1e8).toFixed(4)} ISK
                   </div>
                 )}
                 <div className="text-[9px] mt-1 opacity-75">

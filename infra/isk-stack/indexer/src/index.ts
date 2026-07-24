@@ -2,7 +2,7 @@ import { runIndexerLoop } from "./indexer.js";
 import { startHttp } from "./esplora.js";
 
 async function main(): Promise<void> {
-  console.log("[indexer] starting txc address indexer");
+  console.log("[indexer] starting isk address indexer");
   await startHttp();
   await runIndexerLoop();
 }

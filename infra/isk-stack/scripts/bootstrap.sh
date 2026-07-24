@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# One-shot host setup for the TXC mempool stack.
+# One-shot host setup for the ISK mempool stack.
 # Run as root on a fresh Ubuntu 22.04/24.04 box AFTER node-spinner has
-# installed and started texitcoind.
+# installed and started iskandercoind.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -34,12 +34,12 @@ if command -v ufw >/dev/null 2>&1; then
 fi
 
 # ---------- 3. Verify the host node is reachable ----------
-echo "==> Checking host texitcoind RPC on 127.0.0.1:${RPC_PORT}..."
+echo "==> Checking host iskandercoind RPC on 127.0.0.1:${RPC_PORT}..."
 if ! curl -fsS --user "${RPC_USER}:${RPC_PASSWORD}" \
       --data-binary '{"jsonrpc":"1.0","id":"boot","method":"getblockchaininfo","params":[]}' \
       -H 'content-type: text/plain;' "http://127.0.0.1:${RPC_PORT}/" >/dev/null; then
-  echo "!! Could not reach texitcoind RPC. Make sure node-spinner installed it,"
-  echo "   that systemctl status texitcoind is active, and that texitcoin.conf has:"
+  echo "!! Could not reach iskandercoind RPC. Make sure node-spinner installed it,"
+  echo "   that systemctl status iskandercoind is active, and that iskandercoin.conf has:"
   echo "     rpcbind=0.0.0.0"
   echo "     rpcallowip=172.17.0.0/16"
   echo "   (containers use the docker0 bridge to reach the host RPC.)"

@@ -1,14 +1,14 @@
 import { CORS_HEADERS, errorResponse } from "./cors";
 
-// Our self-hosted TXC backend (mempool-api + custom indexer + nginx)
+// Our self-hosted ISK backend (mempool-api + custom indexer + nginx)
 // running on EC2. Same infrastructure that serves the WebSocket and the
 // raw mempool REST API. We proxy through here so the public /api/v1
 // surface gets consistent CORS, edge caching, and a stable URL even if
 // the backend hostname ever changes.
-const BACKEND_URL = "https://api.mempool.texitcoin.org/api";
+const BACKEND_URL = "https://api.mempool.iskandercoin.com/api";
 
 /**
- * Proxy a GET to the TXC backend and forward the body back to the client
+ * Proxy a GET to the ISK backend and forward the body back to the client
  * with our public CORS headers + a short edge cache. Passes through
  * Content-Type so numeric endpoints (e.g. tip/height) stay plain-text.
  */
@@ -48,7 +48,7 @@ export async function proxy(
 }
 
 /**
- * Proxy a POST to the TXC backend. Used for Esplora-compatible transaction
+ * Proxy a POST to the ISK backend. Used for Esplora-compatible transaction
  * broadcast aliases on the frontend domain.
  */
 export async function proxyPost(path: string, request: Request): Promise<Response> {

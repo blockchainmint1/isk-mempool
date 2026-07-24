@@ -1,14 +1,14 @@
-# TXC address indexer
+# ISK address indexer
 
-Small Node/TypeScript service that walks the TexitCoin chain via JSON-RPC and
+Small Node/TypeScript service that walks the Iskander Coin chain via JSON-RPC and
 serves Esplora-compatible `/address/*` endpoints. SQLite for storage.
 
 ## Why this exists
 
 Stock `electrs` / `mempool-electrs` only support Bitcoin's network params
-(magic bytes, genesis hash, address prefixes). TexitCoin is a fork, so they
+(magic bytes, genesis hash, address prefixes). Iskander Coin is a fork, so they
 won't index it. Rather than maintain a patched Rust fork, this service uses
-nothing but texitcoind's stable JSON-RPC surface.
+nothing but iskandercoind's stable JSON-RPC surface.
 
 ## What it provides
 
@@ -47,9 +47,9 @@ seconds.
 
 | Var | Default | Notes |
 |-----|---------|-------|
-| `RPC_URL` | `http://host.docker.internal:15739` | texitcoind RPC endpoint |
-| `RPC_USER` | — | from texitcoin.conf |
-| `RPC_PASSWORD` | — | from texitcoin.conf |
+| `RPC_URL` | `http://host.docker.internal:15739` | iskandercoind RPC endpoint |
+| `RPC_USER` | — | from iskandercoin.conf |
+| `RPC_PASSWORD` | — | from iskandercoin.conf |
 | `DB_PATH` | `/data/indexer.sqlite` | SQLite file path |
 | `HTTP_PORT` | `3001` | Listen port |
 | `POLL_MS` | `5000` | Block poll interval |

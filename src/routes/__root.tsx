@@ -19,7 +19,7 @@ function NotFoundComponent() {
         <h1 className="font-display text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Off the chain</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The block, transaction, or address you're looking for doesn't exist on TXC.
+          The block, transaction, or address you're looking for doesn't exist on ISK.
         </p>
         <div className="mt-6 flex gap-2 justify-center">
           <Link
@@ -70,15 +70,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "TXC Mempool — TEXITcoin Block Explorer" },
-      { name: "description", content: "Real-time TEXITcoin (TXC) block explorer, mempool visualization, fee estimator, Omni-Layer token decoder, and mining stats." },
-      { name: "author", content: "TEXITcoin" },
-      { property: "og:title", content: "TXC Mempool — TEXITcoin Block Explorer" },
-      { property: "og:description", content: "Real-time TEXITcoin (TXC) block explorer, mempool visualization, fee estimator, Omni-Layer token decoder, and mining stats." },
+      { title: "ISK Mempool — Iskander Coin Block Explorer" },
+      { name: "description", content: "Real-time Iskander Coin (ISK) block explorer, mempool visualization, fee estimator, Omni-Layer token decoder, and mining stats." },
+      { name: "author", content: "Iskander Coin" },
+      { property: "og:title", content: "ISK Mempool — Iskander Coin Block Explorer" },
+      { property: "og:description", content: "Real-time Iskander Coin (ISK) block explorer, mempool visualization, fee estimator, Omni-Layer token decoder, and mining stats." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "TXC Mempool — TEXITcoin Block Explorer" },
-      { name: "twitter:description", content: "Real-time TEXITcoin (TXC) block explorer, mempool visualization, fee estimator, Omni-Layer token decoder, and mining stats." },
+      { name: "twitter:title", content: "ISK Mempool — Iskander Coin Block Explorer" },
+      { name: "twitter:description", content: "Real-time Iskander Coin (ISK) block explorer, mempool visualization, fee estimator, Omni-Layer token decoder, and mining stats." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0e23c0e1-ae81-4e85-8c9c-5b9c9a47003f/id-preview-f9d7e95b--a356bfa6-5f63-4466-b99d-f11202767549.lovable.app-1779994450550.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0e23c0e1-ae81-4e85-8c9c-5b9c9a47003f/id-preview-f9d7e95b--a356bfa6-5f63-4466-b99d-f11202767549.lovable.app-1779994450550.png" },
     ],
@@ -118,7 +118,7 @@ function Header() {
             T
           </div>
           <div className="font-display tracking-wide text-base hidden sm:block">
-            TXC<span className="text-primary">.</span>MEMPOOL
+            ISK<span className="text-primary">.</span>MEMPOOL
           </div>
         </Link>
         <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
@@ -157,9 +157,9 @@ function Footer() {
     <footer className="border-t border-border mt-16 surface/50">
       <div className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
         <div>
-          <div className="font-display tracking-wide mb-2">TXC.MEMPOOL</div>
+          <div className="font-display tracking-wide mb-2">ISK.MEMPOOL</div>
           <div className="text-xs text-muted-foreground">
-            Live block explorer for the TEXITcoin chain. Self-hosted node +
+            Live block explorer for the Iskander Coin chain. Self-hosted node +
             indexer + mempool backend — fully independent infrastructure.
           </div>
         </div>
@@ -177,7 +177,7 @@ function Footer() {
         <div>
           <div className="font-display text-xs uppercase mb-2 text-muted-foreground">Ecosystem</div>
           <ul className="space-y-1">
-            <li><a href="https://texitcoin.org" className="hover:text-primary" target="_blank" rel="noreferrer">texitcoin.org</a></li>
+            <li><a href="https://iskandercoin.com" className="hover:text-primary" target="_blank" rel="noreferrer">iskandercoin.com</a></li>
             <li><a href="https://honest.money" className="hover:text-primary" target="_blank" rel="noreferrer">honest.money</a></li>
             <li><a href="https://cryptopop.asia/api" className="hover:text-primary" target="_blank" rel="noreferrer">L2 docs (POP)</a></li>
             <li><a href="https://imaginenation.com/api" className="hover:text-primary" target="_blank" rel="noreferrer">ImagineNation API</a></li>
@@ -193,7 +193,7 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-border py-3 text-center text-[11px] text-muted-foreground">
-        TEXITcoin · Mined in Texas, by individuals.
+        Iskander Coin · Mined in Texas, by individuals.
       </div>
     </footer>
   );

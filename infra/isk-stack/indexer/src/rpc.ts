@@ -1,5 +1,5 @@
-// Tiny JSON-RPC client for texitcoind. Uses fetch with HTTP basic auth.
-// We deliberately avoid the heavy bitcoin-core npm clients — TexitCoin uses
+// Tiny JSON-RPC client for iskandercoind. Uses fetch with HTTP basic auth.
+// We deliberately avoid the heavy bitcoin-core npm clients — Iskander Coin uses
 // the same RPC surface as Bitcoin Core but we only need a handful of calls.
 
 const RPC_URL = process.env.RPC_URL ?? "http://host.docker.internal:15739";
@@ -65,7 +65,7 @@ export interface RpcVin {
   txinwitness?: string[];
 }
 export interface RpcVout {
-  value: number; // TXC (not sats)
+  value: number; // ISK (not sats)
   n: number;
   scriptPubKey: {
     asm: string;
@@ -117,15 +117,15 @@ export const getBlockVerbose = (hash: string) => rpc<RpcBlock>("getblock", [hash
 export const getRawTx = (txid: string) => rpc<RpcTx>("getrawtransaction", [txid, true]);
 export const getRawMempool = () => rpc<string[]>("getrawmempool");
 
-// Verbose mempool: { txid: { vsize, weight, fee (TXC), fees: { base, modified, ancestor, descendant }, ... } }
+// Verbose mempool: { txid: { vsize, weight, fee (ISK), fees: { base, modified, ancestor, descendant }, ... } }
 export interface RpcMempoolEntry {
   vsize: number;
   weight?: number;
   size?: number;
   time: number;
-  fee?: number; // TXC (legacy)
+  fee?: number; // ISK (legacy)
   fees?: {
-    base: number; // TXC
+    base: number; // ISK
     modified: number;
     ancestor: number;
     descendant: number;
@@ -140,26 +140,26 @@ export interface RpcMempoolInfo {
   size: number;
   bytes: number;
   usage: number;
-  total_fee?: number; // TXC (newer Core)
+  total_fee?: number; // ISK (newer Core)
   maxmempool: number;
-  mempoolminfee: number; // TXC/kvB
-  minrelaytxfee: number; // TXC/kvB
+  mempoolminfee: number; // ISK/kvB
+  minrelaytxfee: number; // ISK/kvB
 }
 export const getMempoolInfo = () => rpc<RpcMempoolInfo>("getmempoolinfo");
 
 export interface RpcSmartFee {
-  feerate?: number; // TXC/kvB
+  feerate?: number; // ISK/kvB
   blocks?: number;
   errors?: string[];
 }
 export const estimateSmartFee = (target: number) =>
   rpc<RpcSmartFee>("estimatesmartfee", [target, "CONSERVATIVE"]);
 
-/** Convert a TXC/kvB feerate (Core convention) to sat/vB. */
-export function feerateTxcKvbToSatVb(txcPerKvB: number | undefined): number | null {
-  if (!txcPerKvB || !Number.isFinite(txcPerKvB) || txcPerKvB <= 0) return null;
-  // TXC per kvB → sats per kvB → sats per vB
-  return (txcPerKvB * 1e8) / 1000;
+/** Convert a ISK/kvB feerate (Core convention) to sat/vB. */
+export function feerateTxcKvbToSatVb(iskPerKvB: number | undefined): number | null {
+  if (!iskPerKvB || !Number.isFinite(iskPerKvB) || iskPerKvB <= 0) return null;
+  // ISK per kvB → sats per kvB → sats per vB
+  return (iskPerKvB * 1e8) / 1000;
 }
 
 
@@ -170,7 +170,7 @@ export function voutAddress(v: RpcVout): string | null {
   return null;
 }
 
-// TXC → sats. RPC returns floating-point TXC; round to satoshis.
-export function txcToSats(v: number): number {
+// ISK → sats. RPC returns floating-point ISK; round to satoshis.
+export function iskToSats(v: number): number {
   return Math.round(v * 1e8);
 }

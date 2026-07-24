@@ -1,5 +1,5 @@
 import { TrendingDown, TrendingUp } from "lucide-react";
-import { useTxcPrice } from "@/hooks/use-txc-price";
+import { useTxcPrice } from "@/hooks/use-isk-price";
 
 export function PriceTicker() {
   const q = useTxcPrice();
@@ -8,7 +8,7 @@ export function PriceTicker() {
   const up = p.change24h >= 0;
   return (
     <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-sm surface-2 border border-border text-xs">
-      <span className="text-muted-foreground font-mono">TXC</span>
+      <span className="text-muted-foreground font-mono">ISK</span>
       <span className="font-mono font-semibold">
         ${p.usd.toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 6 })}
       </span>

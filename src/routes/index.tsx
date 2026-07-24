@@ -1,23 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useMempoolFeed } from "@/lib/txc/ws";
-import { esplora } from "@/lib/txc/esplora";
+import { useMempoolFeed } from "@/lib/isk/ws";
+import { esplora } from "@/lib/isk/esplora";
 import { MempoolBlocksViz } from "@/components/explorer/MempoolBlocksViz";
 import { ConfirmedBlocksStrip } from "@/components/explorer/ConfirmedBlocksStrip";
 import { FeeGauge } from "@/components/explorer/FeeGauge";
 import { StatTile } from "@/components/explorer/StatTile";
 import { SearchBar } from "@/components/explorer/SearchBar";
 import { NetworkDifficultyChart } from "@/components/explorer/NetworkDifficultyChart";
-import { formatBytes, formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/txc/format";
+import { formatBytes, formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/isk/format";
 import { Activity, Clock, Zap } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "TXC Mempool — Live TEXITcoin Block Explorer" },
-      { name: "description", content: "Live TEXITcoin mempool, projected blocks, fee estimator, and recent blocks." },
-      { property: "og:title", content: "TXC Mempool — Live TEXITcoin Block Explorer" },
-      { property: "og:description", content: "Live TEXITcoin mempool, projected blocks, fee estimator, and recent blocks." },
+      { title: "ISK Mempool — Live Iskander Coin Block Explorer" },
+      { name: "description", content: "Live Iskander Coin mempool, projected blocks, fee estimator, and recent blocks." },
+      { property: "og:title", content: "ISK Mempool — Live Iskander Coin Block Explorer" },
+      { property: "og:description", content: "Live Iskander Coin mempool, projected blocks, fee estimator, and recent blocks." },
     ],
   }),
   component: Dashboard,
@@ -57,10 +57,10 @@ function Dashboard() {
             )}
           </div>
           <h1 className="font-display text-4xl md:text-5xl font-bold mt-2 text-balance">
-            TEXITcoin <span className="text-primary">mempool</span>, right now.
+            Iskander Coin <span className="text-primary">mempool</span>, right now.
           </h1>
           <p className="mt-2 text-sm md:text-base text-muted-foreground max-w-2xl">
-            Real-time view of the TXC chain — projected next blocks, fees,
+            Real-time view of the ISK chain — projected next blocks, fees,
             Omni-Layer token activity, and the address/tx/block you came here to find.
           </p>
           <div className="mt-6">
@@ -147,7 +147,7 @@ function Dashboard() {
             transactions currently in the mempool, bucketed by fee rate. The strip on
             the right is the most recent <strong className="text-foreground">confirmed blocks</strong>.
             Click any block to see its txs, click any tx to see inputs/outputs, and
-            paste a TXC address (starting with <span className="font-mono">T</span>) in
+            paste a ISK address (starting with <span className="font-mono">T</span>) in
             the search bar to see history. <strong className="text-foreground">Omni-Layer</strong> token
             operations (POP, ImagineNation tokens, anything using <span className="font-mono">"omni"</span> OP_RETURN)
             are decoded automatically on the transaction page.
@@ -199,7 +199,7 @@ function RecentTransactions() {
                 <div className="flex items-center gap-4 flex-shrink-0 font-mono">
                   <span className="text-muted-foreground hidden sm:inline">{t.vsize} vB</span>
                   <span className="text-accent">{feeRate.toFixed(2)} sat/vB</span>
-                  <span className="text-foreground">{satsToTxc(t.value)} TXC</span>
+                  <span className="text-foreground">{satsToTxc(t.value)} ISK</span>
                 </div>
               </Link>
             );

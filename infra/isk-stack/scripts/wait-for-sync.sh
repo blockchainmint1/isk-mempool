@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Polls texitcoind until verificationprogress >= 0.9999, then reports
+# Polls iskandercoind until verificationprogress >= 0.9999, then reports
 # indexer + mempool-api health. Run after `docker compose up -d`.
 
 set -euo pipefail
@@ -8,11 +8,11 @@ cd "$(dirname "$0")/.."
 source .env
 
 cli() {
-  docker compose exec -T texitcoind \
-    texitcoin-cli -rpcuser="${RPC_USER}" -rpcpassword="${RPC_PASSWORD}" "$@"
+  docker compose exec -T iskandercoind \
+    iskandercoin-cli -rpcuser="${RPC_USER}" -rpcpassword="${RPC_PASSWORD}" "$@"
 }
 
-echo "==> Waiting for texitcoind to accept RPC..."
+echo "==> Waiting for iskandercoind to accept RPC..."
 until cli getblockchaininfo >/dev/null 2>&1; do sleep 5; done
 
 echo "==> Syncing chain..."

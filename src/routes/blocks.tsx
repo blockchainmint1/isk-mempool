@@ -1,16 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { esplora } from "@/lib/txc/esplora";
-import { formatBytes, formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/txc/format";
+import { esplora } from "@/lib/isk/esplora";
+import { formatBytes, formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/isk/format";
 import { useState } from "react";
 
 export const Route = createFileRoute("/blocks")({
   head: () => ({
     meta: [
-      { title: "Blocks — TXC Mempool Explorer" },
-      { name: "description", content: "Browse recent TEXITcoin blocks: height, age, transactions, size, miner, fees." },
-      { property: "og:title", content: "TEXITcoin Blocks" },
-      { property: "og:description", content: "Recent blocks on the TXC chain." },
+      { title: "Blocks — ISK Mempool Explorer" },
+      { name: "description", content: "Browse recent Iskander Coin blocks: height, age, transactions, size, miner, fees." },
+      { property: "og:title", content: "Iskander Coin Blocks" },
+      { property: "og:description", content: "Recent blocks on the ISK chain." },
     ],
   }),
   component: BlocksPage,

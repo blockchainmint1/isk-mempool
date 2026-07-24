@@ -1,19 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { esplora, txFeeRate } from "@/lib/txc/esplora";
+import { esplora, txFeeRate } from "@/lib/isk/esplora";
 import { StatTile } from "@/components/explorer/StatTile";
 import { TxFlow } from "@/components/explorer/TxFlow";
 import { TxFlowDiagram } from "@/components/explorer/TxFlowDiagram";
 import { UsdValue } from "@/components/explorer/UsdValue";
-import { formatBytes, formatDateTime, formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/txc/format";
+import { formatBytes, formatDateTime, formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/isk/format";
 
 
 export const Route = createFileRoute("/tx/$txid")({
   head: ({ params }) => ({
     meta: [
-      { title: `Tx ${params.txid.slice(0, 12)}… — TXC Mempool` },
-      { name: "description", content: `TEXITcoin transaction ${params.txid}: inputs, outputs, fees, and Omni-Layer decoded payload.` },
-      { property: "og:title", content: `TXC Tx ${params.txid.slice(0, 12)}…` },
+      { title: `Tx ${params.txid.slice(0, 12)}… — ISK Mempool` },
+      { name: "description", content: `Iskander Coin transaction ${params.txid}: inputs, outputs, fees, and Omni-Layer decoded payload.` },
+      { property: "og:title", content: `ISK Tx ${params.txid.slice(0, 12)}…` },
     ],
   }),
   component: TxPage,
@@ -73,14 +73,14 @@ function TxPage() {
       <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-3">
         <StatTile
           label="Fee"
-          value={<>{satsToTxc(t.fee)} TXC</>}
+          value={<>{satsToTxc(t.fee)} ISK</>}
           hint={<><span>{fr.toFixed(2)} sat/vB</span> · <UsdValue sats={t.fee} hideZero /></>}
         />
         <StatTile label="Size" value={formatBytes(t.size)} hint={`vsize ${(t.weight / 4).toFixed(0)}`} />
         <StatTile label="Weight" value={`${formatNumber(t.weight)} wu`} />
         <StatTile
           label="Total out"
-          value={<>{satsToTxc(totalOut)} TXC</>}
+          value={<>{satsToTxc(totalOut)} ISK</>}
           hint={<><UsdValue sats={totalOut} /> · {t.vin[0]?.is_coinbase ? "coinbase issuance" : `in ${satsToTxc(totalIn)}`}</>}
         />
         <StatTile

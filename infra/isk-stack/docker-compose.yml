@@ -1,8 +1,8 @@
-# TXC explorer backend. Node (texitcoind) runs on the HOST via node-spinner.
+# ISK explorer backend. Node (iskandercoind) runs on the HOST via node-spinner.
 # Frontend points at https://${DOMAIN}/api + wss://${DOMAIN}/api/v1/ws.
 #
-# Address-level indexing is served by our own `txc-indexer` service (see
-# ./indexer/) which walks the chain via texitcoind RPC and exposes
+# Address-level indexing is served by our own `isk-indexer` service (see
+# ./indexer/) which walks the chain via iskandercoind RPC and exposes
 # Esplora-compatible /address/* endpoints. The mempool backend runs in
 # bitcoind-only mode (MEMPOOL_BACKEND=none) — nginx routes /api/address/*
 # straight to the indexer and everything else to mempool-api.
@@ -10,7 +10,7 @@
 services:
   mempool-db:
     image: mariadb:11
-    container_name: txc-mempool-db
+    container_name: isk-mempool-db
     restart: unless-stopped
     networks:
       default:
@@ -28,7 +28,7 @@ services:
 
   mempool-api:
     image: mempool/backend:latest
-    container_name: txc-mempool-api
+    container_name: isk-mempool-api
     restart: unless-stopped
     depends_on:
       - mempool-db
@@ -58,8 +58,8 @@ services:
 
   indexer:
     build: ./indexer
-    image: txc-address-indexer:latest
-    container_name: txc-indexer
+    image: isk-address-indexer:latest
+    container_name: isk-indexer
     restart: unless-stopped
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -78,7 +78,7 @@ services:
 
   nginx:
     image: nginx:alpine
-    container_name: txc-nginx
+    container_name: isk-nginx
     restart: unless-stopped
     depends_on:
       - mempool-api
@@ -98,7 +98,7 @@ services:
 
   certbot:
     image: certbot/certbot:latest
-    container_name: txc-certbot
+    container_name: isk-certbot
     restart: unless-stopped
     volumes:
       - ./data/certbot/conf:/etc/letsencrypt

@@ -15,7 +15,7 @@ import {
   getRawTx,
   rpc,
   RpcError,
-  txcToSats,
+  iskToSats,
   voutAddress,
   type RpcBlock,
   type RpcTx,
@@ -176,7 +176,7 @@ async function toEsploraTx(tx: RpcTx, cache: Map<string, RpcTx>): Promise<unknow
 
   let totalOut = 0;
   const vout = tx.vout.map((vo) => {
-    const sats = txcToSats(vo.value);
+    const sats = iskToSats(vo.value);
     totalOut += sats;
     return {
       scriptpubkey: vo.scriptPubKey.hex,
@@ -319,7 +319,7 @@ app.get<{ Querystring: { limit?: string } }>("/address/_richlist", async ({ quer
   };
 });
 
-// GET /address/_supply — real circulating TXC supply computed from the live
+// GET /address/_supply — real circulating ISK supply computed from the live
 // UTXO set (SUM(balance) across the materialized balances table). Sub-ms
 // thanks to the small table + partial index. Cached briefly to avoid
 // repeated scans under load.
@@ -811,7 +811,7 @@ app.get("/mempool/recent", async (_req, reply) => {
       let value = 0;
       try {
         const tx = await getRawTx(txid);
-        value = tx.vout.reduce((a, v) => a + txcToSats(v.value), 0);
+        value = tx.vout.reduce((a, v) => a + iskToSats(v.value), 0);
       } catch {
         /* keep value=0 if tx dropped between calls */
       }

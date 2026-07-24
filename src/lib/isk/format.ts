@@ -1,6 +1,6 @@
-import { TXC_NETWORK } from "./network";
+import { ISK_NETWORK } from "./network";
 
-const SATS = TXC_NETWORK.satsPerCoin;
+const SATS = ISK_NETWORK.satsPerCoin;
 
 export function satsToTxc(sats: number): string {
   if (sats === 0) return "0";
@@ -13,7 +13,7 @@ export function satsToTxc(sats: number): string {
   return `${sign}${whole.toLocaleString()}.${fracStr}`;
 }
 
-export function formatTxc(sats: number, suffix = " TXC"): string {
+export function formatTxc(sats: number, suffix = " ISK"): string {
   return `${satsToTxc(sats)}${suffix}`;
 }
 
@@ -66,7 +66,7 @@ export function feeColorVar(satPerVb: number): string {
   return `var(--color-fee-${feeBucket(satPerVb)})`;
 }
 
-/** Classify an input string as block height, hash, txid, or TXC address. */
+/** Classify an input string as block height, hash, txid, or ISK address. */
 export type SearchKind = "height" | "hash" | "txid" | "address" | "unknown";
 export function classifySearch(raw: string): SearchKind {
   const s = raw.trim();
@@ -79,7 +79,7 @@ export function classifySearch(raw: string): SearchKind {
     return s.startsWith("0000") ? "hash" : "txid";
   }
   if (/^T[1-9A-HJ-NP-Za-km-z]{25,40}$/.test(s)) return "address";
-  // bech32 segwit (e.g. txc1q…) — HRP + "1" + data chars from bech32 alphabet
-  if (/^txc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{6,100}$/i.test(s)) return "address";
+  // bech32 segwit (e.g. isk1q…) — HRP + "1" + data chars from bech32 alphabet
+  if (/^isk1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{6,100}$/i.test(s)) return "address";
   return "unknown";
 }

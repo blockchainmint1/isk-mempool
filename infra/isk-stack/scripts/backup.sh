@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Dumps the mempool stats DB to /var/backups/txc-stack/mempool-YYYYMMDD.sql.gz
-# Keeps the last 14 dumps. Schedule with cron:  0 4 * * * /opt/txc-stack/scripts/backup.sh
+# Dumps the mempool stats DB to /var/backups/isk-stack/mempool-YYYYMMDD.sql.gz
+# Keeps the last 14 dumps. Schedule with cron:  0 4 * * * /opt/isk-stack/scripts/backup.sh
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # shellcheck disable=SC1091
 source .env
 
-OUT=/var/backups/txc-stack
+OUT=/var/backups/isk-stack
 mkdir -p "$OUT"
 STAMP=$(date +%Y%m%d-%H%M)
 FILE="$OUT/mempool-$STAMP.sql.gz"

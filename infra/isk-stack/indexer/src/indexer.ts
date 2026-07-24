@@ -9,7 +9,7 @@ import {
   getBlockVerbose,
   getRawMempool,
   getRawTx,
-  txcToSats,
+  iskToSats,
   voutAddress,
   type RpcBlock,
 } from "./rpc.js";
@@ -69,7 +69,7 @@ const ingestBlock = db.transaction((block: RpcBlock) => {
     // outputs
     for (const vo of tx.vout) {
       const addr = voutAddress(vo);
-      const sats = txcToSats(vo.value);
+      const sats = iskToSats(vo.value);
       insertOutput.run(tx.txid, vo.n, addr, sats, block.height);
       if (addr) {
         insertAddrTx.run(addr, tx.txid, block.height);
@@ -186,7 +186,7 @@ async function refreshMempool(): Promise<void> {
     for (const vo of tx.vout) {
       const addr = voutAddress(vo);
       if (!addr) continue;
-      addrDelta.set(addr, (addrDelta.get(addr) ?? 0) + txcToSats(vo.value));
+      addrDelta.set(addr, (addrDelta.get(addr) ?? 0) + iskToSats(vo.value));
     }
     for (const vi of tx.vin) {
       if (!vi.txid || vi.vout === undefined) continue;

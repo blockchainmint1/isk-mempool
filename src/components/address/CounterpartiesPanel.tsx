@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "@tanstack/react-router";
-import type { Tx } from "@/lib/txc/esplora";
-import { satsToTxc, shortHash } from "@/lib/txc/format";
+import type { Tx } from "@/lib/isk/esplora";
+import { satsToTxc, shortHash } from "@/lib/isk/format";
 
 interface Stats {
   received: number;
@@ -67,11 +67,11 @@ export function CounterpartiesPanel({ txs, address }: { txs: Tx[]; address: stri
         <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
           <div className="surface-2 border border-border rounded-md p-3">
             <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Received</div>
-            <div className="font-display text-lg text-success">+{satsToTxc(s.received)} TXC</div>
+            <div className="font-display text-lg text-success">+{satsToTxc(s.received)} ISK</div>
           </div>
           <div className="surface-2 border border-border rounded-md p-3">
             <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Sent</div>
-            <div className="font-display text-lg text-primary">−{satsToTxc(s.sent)} TXC</div>
+            <div className="font-display text-lg text-primary">−{satsToTxc(s.sent)} ISK</div>
           </div>
           <div className="surface-2 border border-border rounded-md p-3 col-span-2">
             <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Active window</div>
@@ -111,7 +111,7 @@ function CpList({ title, rows, accent }: { title: string; rows: Array<{ addr: st
             className="flex items-center justify-between gap-3 surface-2 border border-border rounded-sm px-2 py-1 hover:border-primary/60"
           >
             <span className="font-mono truncate">{shortHash(r.addr, 10, 8)}</span>
-            <span className={`font-mono font-semibold ${accent}`}>{satsToTxc(r.amount)} TXC</span>
+            <span className={`font-mono font-semibold ${accent}`}>{satsToTxc(r.amount)} ISK</span>
           </Link>
         ))}
       </div>

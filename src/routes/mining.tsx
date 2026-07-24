@@ -3,10 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import {
   PieChart, Pie, Cell, ResponsiveContainer, Tooltip,
 } from "recharts";
-import { esplora, type BlockSummary } from "@/lib/txc/esplora";
+import { esplora, type BlockSummary } from "@/lib/isk/esplora";
 import { StatTile } from "@/components/explorer/StatTile";
 import { NetworkDifficultyChart } from "@/components/explorer/NetworkDifficultyChart";
-import { formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/txc/format";
+import { formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/isk/format";
 
 const POOL_COLORS = [
   "var(--color-fee-6)", "var(--color-fee-5)", "var(--color-fee-4)",
@@ -17,10 +17,10 @@ const POOL_COLORS = [
 export const Route = createFileRoute("/mining")({
   head: () => ({
     meta: [
-      { title: "Mining — TXC Mempool Explorer" },
-      { name: "description", content: "TEXITcoin mining: network hashrate, difficulty adjustment, pool distribution, and recent blocks." },
-      { property: "og:title", content: "TXC Mining" },
-      { property: "og:description", content: "Network hashrate, difficulty, and pool distribution for the TEXITcoin chain." },
+      { title: "Mining — ISK Mempool Explorer" },
+      { name: "description", content: "Iskander Coin mining: network hashrate, difficulty adjustment, pool distribution, and recent blocks." },
+      { property: "og:title", content: "ISK Mining" },
+      { property: "og:description", content: "Network hashrate, difficulty, and pool distribution for the Iskander Coin chain." },
     ],
   }),
   component: MiningPage,
@@ -49,7 +49,7 @@ function MiningPage() {
     retry: 0,
   });
 
-  // ~10 pages × 15 = ~150 recent blocks (~7.5h on TXC). Enough for a
+  // ~10 pages × 15 = ~150 recent blocks (~7.5h on ISK). Enough for a
   // meaningful pool breakdown without hammering the backend.
   const recent = useQuery({
     queryKey: ["mining", "recent-blocks", 10],
@@ -104,7 +104,7 @@ function MiningPage() {
       <div>
         <h1 className="font-display text-3xl">Mining</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Who's mining TXC right now, how fast, and what's next.
+          Who's mining ISK right now, how fast, and what's next.
           {totalBlocks > 0 && (
             <> Pool distribution from last <span className="font-mono text-foreground">{totalBlocks}</span> blocks (~{windowSpanHrs.toFixed(1)}h).</>
           )}
@@ -224,13 +224,13 @@ function MiningPage() {
               <div>
                 <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Avg reward</div>
                 <div className="font-mono text-2xl text-foreground">
-                  {satsToTxc(Math.round(rewardStats.avgReward))} <span className="text-sm text-muted-foreground">TXC</span>
+                  {satsToTxc(Math.round(rewardStats.avgReward))} <span className="text-sm text-muted-foreground">ISK</span>
                 </div>
               </div>
               <div>
                 <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Avg fees / block</div>
                 <div className="font-mono text-lg text-foreground">
-                  {satsToTxc(Math.round(rewardStats.avgFees))} <span className="text-xs text-muted-foreground">TXC</span>
+                  {satsToTxc(Math.round(rewardStats.avgFees))} <span className="text-xs text-muted-foreground">ISK</span>
                 </div>
               </div>
               <div className="pt-2 border-t border-border text-[11px] text-muted-foreground">

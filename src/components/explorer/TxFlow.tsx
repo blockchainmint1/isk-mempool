@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
-import { satsToTxc, shortHash } from "@/lib/txc/format";
-import { decodeOpReturn, omniLabel, isOpReturn, type OmniMessage } from "@/lib/txc/omni";
-import type { Tx, TxVin, TxVout } from "@/lib/txc/esplora";
+import { satsToTxc, shortHash } from "@/lib/isk/format";
+import { decodeOpReturn, omniLabel, isOpReturn, type OmniMessage } from "@/lib/isk/omni";
+import type { Tx, TxVin, TxVout } from "@/lib/isk/esplora";
 
 function DetailRow({ label, value, mono = true }: { label: string; value: React.ReactNode; mono?: boolean }) {
   return (
@@ -70,7 +70,7 @@ function VinRow({ v, index }: { v: TxVin; index: number }) {
           )}
         </div>
         <div className="font-mono text-xs flex-shrink-0">
-          {satsToTxc(v.prevout?.value ?? 0)} TXC
+          {satsToTxc(v.prevout?.value ?? 0)} ISK
         </div>
         <button
           type="button"
@@ -158,7 +158,7 @@ function VoutRow({ o, index }: { o: TxVout; index: number }) {
           )}
           <span className="text-[10px] text-muted-foreground">#{index}</span>
         </div>
-        <div className="font-mono text-xs flex-shrink-0">{satsToTxc(o.value)} TXC</div>
+        <div className="font-mono text-xs flex-shrink-0">{satsToTxc(o.value)} ISK</div>
         <button
           type="button"
           onClick={() => setOpen((s) => !s)}
@@ -175,7 +175,7 @@ function VoutRow({ o, index }: { o: TxVout; index: number }) {
         <div className="px-3 py-2 border-t border-border/60 bg-background/40">
           <DetailRow label="Index" value={`#${index}`} />
           <DetailRow label="Type" value={o.scriptpubkey_type ?? "—"} />
-          <DetailRow label="Value" value={`${satsToTxc(o.value)} TXC`} />
+          <DetailRow label="Value" value={`${satsToTxc(o.value)} ISK`} />
           <DetailRow label="ScriptPubKey (ASM)" value={<ScriptAsm asm={o.scriptpubkey_asm} />} />
           <DetailRow label="ScriptPubKey (HEX)" value={o.scriptpubkey} />
           {opReturn && decoded?.kind === "omni" && (

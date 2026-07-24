@@ -3,25 +3,25 @@ import { useQuery } from "@tanstack/react-query";
 import { QRCodeSVG } from "qrcode.react";
 import { Copy } from "lucide-react";
 import { useMemo, useState } from "react";
-import { addressBalanceSats, esplora } from "@/lib/txc/esplora";
+import { addressBalanceSats, esplora } from "@/lib/isk/esplora";
 import { StatTile } from "@/components/explorer/StatTile";
 import { UsdValue } from "@/components/explorer/UsdValue";
 import { TxListRow } from "@/components/explorer/TxListRow";
-import { formatNumber, satsToTxc, timeAgo } from "@/lib/txc/format";
+import { formatNumber, satsToTxc, timeAgo } from "@/lib/isk/format";
 import { BalanceHistoryChart } from "@/components/address/BalanceHistoryChart";
 import { UtxoBubbleChart } from "@/components/address/UtxoBubbleChart";
 import { ActivityHeatmap } from "@/components/address/ActivityHeatmap";
 import { CounterpartiesPanel } from "@/components/address/CounterpartiesPanel";
-import { isOpReturn } from "@/lib/txc/omni";
+import { isOpReturn } from "@/lib/isk/omni";
 
 type Filter = "all" | "received" | "sent" | "omni" | "coinbase";
 
 export const Route = createFileRoute("/address/$addr")({
   head: ({ params }) => ({
     meta: [
-      { title: `Address ${params.addr.slice(0, 10)}… — TXC Mempool` },
-      { name: "description", content: `TEXITcoin address ${params.addr}: balance history, UTXOs, activity heatmap, counterparties, and full transaction history.` },
-      { property: "og:title", content: `TXC Address ${params.addr.slice(0, 10)}…` },
+      { title: `Address ${params.addr.slice(0, 10)}… — ISK Mempool` },
+      { name: "description", content: `Iskander Coin address ${params.addr}: balance history, UTXOs, activity heatmap, counterparties, and full transaction history.` },
+      { property: "og:title", content: `ISK Address ${params.addr.slice(0, 10)}…` },
     ],
   }),
   component: AddressPage,
@@ -40,7 +40,7 @@ function AddressPage() {
 
   // Paginated tx history — esplora returns 25 confirmed + all mempool per page,
   // keyed by the last-seen txid. Some addresses (e.g. coinbase) have thousands.
-  const [pages, setPages] = useState<import("@/lib/txc/esplora").Tx[][]>([]);
+  const [pages, setPages] = useState<import("@/lib/isk/esplora").Tx[][]>([]);
   const [loadingMore, setLoadingMore] = useState(false);
   const [exhausted, setExhausted] = useState(false);
 
@@ -74,7 +74,7 @@ function AddressPage() {
   const bal = info.data ? addressBalanceSats(info.data) : null;
 
   const addrType = useMemo(() => {
-    if (/^txc1/i.test(addr)) return addr.length > 44 ? "P2WSH" : "P2WPKH";
+    if (/^isk1/i.test(addr)) return addr.length > 44 ? "P2WSH" : "P2WPKH";
     if (addr.startsWith("T") && addr.length < 36) return "P2PKH";
     if (addr.startsWith("3")) return "P2SH";
     return "Unknown";
@@ -130,7 +130,7 @@ function AddressPage() {
           <QRCodeSVG value={addr} size={120} />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="text-[10px] uppercase tracking-widest text-muted-foreground">TEXITcoin address</div>
+          <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Iskander Coin address</div>
           <div className="mt-1 flex items-center gap-2 flex-wrap">
             <h1 className="font-mono text-base md:text-lg break-all">{addr}</h1>
             <button
@@ -152,8 +152,8 @@ function AddressPage() {
 
           {info.data && bal && (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
-              <StatTile label="Balance" value={`${satsToTxc(bal.total)} TXC`} hint={<><UsdValue sats={bal.total} />{bal.unconfirmed !== 0 ? <> · {satsToTxc(bal.unconfirmed)} pending</> : null}</>} />
-              <StatTile label="Total received" value={`${satsToTxc(info.data.chain_stats.funded_txo_sum)} TXC`} hint={<UsdValue sats={info.data.chain_stats.funded_txo_sum} />} />
+              <StatTile label="Balance" value={`${satsToTxc(bal.total)} ISK`} hint={<><UsdValue sats={bal.total} />{bal.unconfirmed !== 0 ? <> · {satsToTxc(bal.unconfirmed)} pending</> : null}</>} />
+              <StatTile label="Total received" value={`${satsToTxc(info.data.chain_stats.funded_txo_sum)} ISK`} hint={<UsdValue sats={info.data.chain_stats.funded_txo_sum} />} />
               <StatTile label="Transactions" value={formatNumber(info.data.chain_stats.tx_count + info.data.mempool_stats.tx_count)} />
               <StatTile label="UTXOs" value={utxos.data ? formatNumber(utxos.data.length) : "—"} hint={allTxs.length ? `last seen ${timeAgo(allTxs[0]?.status.block_time)}` : undefined} />
             </div>

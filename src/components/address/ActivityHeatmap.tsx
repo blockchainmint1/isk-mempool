@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { Tx } from "@/lib/txc/esplora";
+import type { Tx } from "@/lib/isk/esplora";
 
 /**
  * GitHub-style 52-week activity heatmap of transactions touching this address.

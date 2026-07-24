@@ -1,4 +1,4 @@
-import { TXC_API_BASE } from "./network";
+import { ISK_API_BASE } from "./network";
 
 // ---------- Types (Esplora + mempool.space extensions) ----------
 export interface AddressStats {
@@ -130,14 +130,14 @@ export interface PoolRanking {
 }
 
 // ---------- HTTP helpers ----------
-// The backend (api.mempool.texitcoin.org) is our own self-hosted mempool
+// The backend (api.mempool.iskandercoin.com) is our own self-hosted mempool
 // instance running with MEMPOOL_BACKEND=none. The Esplora-compatible bare
 // /api/* routes are handled by our own address indexer (see
-// infra/txc-stack/indexer); mempool.space's native /api/v1/* routes are
+// infra/isk-stack/indexer); mempool.space's native /api/v1/* routes are
 // served by mempool-api. Auto-prefix any path that isn't already under /v1.
 async function get<T>(path: string): Promise<T> {
   const normalized = path.startsWith("/v1/") ? path : `/v1${path}`;
-  const res = await fetch(`${TXC_API_BASE}${normalized}`);
+  const res = await fetch(`${ISK_API_BASE}${normalized}`);
   if (!res.ok) throw new Error(`API ${normalized} → ${res.status}`);
   const ct = res.headers.get("content-type") || "";
   if (ct.includes("application/json")) return res.json() as Promise<T>;
@@ -150,7 +150,7 @@ async function get<T>(path: string): Promise<T> {
 // Address lookups are served by our custom indexer behind the same nginx —
 // no electrs in the stack.
 async function getAddr<T>(path: string): Promise<T> {
-  const res = await fetch(`${TXC_API_BASE}${path}`);
+  const res = await fetch(`${ISK_API_BASE}${path}`);
   if (!res.ok) {
     const body = await res.text().catch(() => "");
     throw new Error(`Addr API ${path} → ${res.status}${body ? `: ${body.slice(0, 120)}` : ""}`);
@@ -183,7 +183,7 @@ export const esplora = {
       `/tx/${txid}/outspends`,
     ),
 
-  // ---- addresses (served by the custom TXC indexer) ----
+  // ---- addresses (served by the custom ISK indexer) ----
   address: (a: string) => getAddr<AddressInfo>(`/address/${a}`),
   addressUtxos: (a: string) => getAddr<Utxo[]>(`/address/${a}/utxo`),
   addressTxs: (a: string, lastSeenTxid?: string) =>

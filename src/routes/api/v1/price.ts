@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { optionsHandler, jsonResponse, errorResponse } from "@/lib/api/cors";
-import { getTxcPrice } from "@/lib/txc/price.functions";
+import { getTxcPrice } from "@/lib/isk/price.functions";
 
 export const Route = createFileRoute("/api/v1/price")({
   server: {

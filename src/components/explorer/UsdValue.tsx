@@ -1,7 +1,7 @@
-import { useTxcPrice } from "@/hooks/use-txc-price";
+import { useTxcPrice } from "@/hooks/use-isk-price";
 
 interface Props {
-  /** Amount in satoshis (1 TXC = 1e8 sats). */
+  /** Amount in satoshis (1 ISK = 1e8 sats). */
   sats: number;
   /** Render as a span (default) or block. */
   className?: string;
@@ -11,7 +11,7 @@ interface Props {
 
 const SATS = 100_000_000;
 
-/** Inline USD conversion of a sat amount, gated on the cached TXC price. */
+/** Inline USD conversion of a sat amount, gated on the cached ISK price. */
 export function UsdValue({ sats, className = "", hideZero = false }: Props) {
   const { data } = useTxcPrice();
   if (!data) return null;

@@ -1,18 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { esplora } from "@/lib/txc/esplora";
+import { esplora } from "@/lib/isk/esplora";
 import { StatTile } from "@/components/explorer/StatTile";
 import { UsdValue } from "@/components/explorer/UsdValue";
 import { TxListRow } from "@/components/explorer/TxListRow";
-import { formatBytes, formatDateTime, formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/txc/format";
+import { formatBytes, formatDateTime, formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/isk/format";
 
 export const Route = createFileRoute("/block/$hash")({
   head: ({ params }) => ({
     meta: [
-      { title: `Block ${params.hash.slice(0, 12)}… — TXC Mempool` },
-      { name: "description", content: `Block ${params.hash} on the TEXITcoin chain.` },
-      { property: "og:title", content: `TXC Block ${params.hash.slice(0, 12)}…` },
+      { title: `Block ${params.hash.slice(0, 12)}… — ISK Mempool` },
+      { name: "description", content: `Block ${params.hash} on the Iskander Coin chain.` },
+      { property: "og:title", content: `ISK Block ${params.hash.slice(0, 12)}…` },
     ],
   }),
   component: BlockPage,
@@ -47,7 +47,7 @@ function BlockPage() {
             <StatTile
               label="Pool"
               value={b.extras?.pool?.name ?? "Unknown"}
-              hint={b.extras?.reward != null ? <>{satsToTxc(b.extras.reward)} TXC · <UsdValue sats={b.extras.reward} /></> : undefined}
+              hint={b.extras?.reward != null ? <>{satsToTxc(b.extras.reward)} ISK · <UsdValue sats={b.extras.reward} /></> : undefined}
             />
             <StatTile
               label="Median fee"

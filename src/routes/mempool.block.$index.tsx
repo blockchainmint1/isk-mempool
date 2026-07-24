@@ -2,17 +2,17 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { hierarchy, treemap, treemapSquarify } from "d3-hierarchy";
-import { esplora } from "@/lib/txc/esplora";
-import { useMempoolFeed } from "@/lib/txc/ws";
-import { feeBucket, formatBytes, formatNumber, satsToTxc, shortHash } from "@/lib/txc/format";
+import { esplora } from "@/lib/isk/esplora";
+import { useMempoolFeed } from "@/lib/isk/ws";
+import { feeBucket, formatBytes, formatNumber, satsToTxc, shortHash } from "@/lib/isk/format";
 import { cn } from "@/lib/utils";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/mempool/block/$index")({
   head: () => ({
     meta: [
-      { title: "Projected mempool block — TEXITcoin" },
-      { name: "description", content: "Live treemap of transactions waiting to confirm in an upcoming TXC block." },
+      { title: "Projected mempool block — Iskander Coin" },
+      { name: "description", content: "Live treemap of transactions waiting to confirm in an upcoming ISK block." },
     ],
   }),
   component: BlockVizPage,
@@ -144,7 +144,7 @@ function BlockVizPage() {
       <section className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
         <Stat label="Transactions" value={formatNumber(blockTxs.length)} />
         <Stat label="Block weight" value={formatBytes(totals.vsize)} />
-        <Stat label="Total fees" value={`${satsToTxc(totals.fee)} TXC`} />
+        <Stat label="Total fees" value={`${satsToTxc(totals.fee)} ISK`} />
         <Stat
           label="Median fee"
           value={summary ? `${summary.medianFee.toFixed(1)} sat/vB` : "—"}
@@ -218,7 +218,7 @@ function BlockVizPage() {
             <div className="text-muted-foreground">
               {(hover.vsize > 0 ? hover.fee / hover.vsize : 0).toFixed(2)} sat/vB
             </div>
-            <div className="text-muted-foreground">{hover.vsize} vB · {satsToTxc(hover.value)} TXC</div>
+            <div className="text-muted-foreground">{hover.vsize} vB · {satsToTxc(hover.value)} ISK</div>
           </div>
         )}
       </section>
@@ -273,7 +273,7 @@ function BlockVizPage() {
                     <div className="text-right text-accent">{feeRate.toFixed(2)} sat/vB</div>
                     <div className="text-right text-muted-foreground">{t.vsize.toLocaleString()} vB</div>
                     <div className="text-right text-muted-foreground">{satsToTxc(t.fee)}</div>
-                    <div className="text-right">{satsToTxc(t.value)} TXC</div>
+                    <div className="text-right">{satsToTxc(t.value)} ISK</div>
                   </Link>
                 );
               })}
