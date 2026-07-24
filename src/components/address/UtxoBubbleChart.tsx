@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { hierarchy, pack } from "d3-hierarchy";
 import { useNavigate } from "@tanstack/react-router";
 import type { Utxo } from "@/lib/isk/esplora";
-import { satsToTxc } from "@/lib/isk/format";
+import { satsToIsk } from "@/lib/isk/format";
 
 interface Props { utxos: Utxo[]; tipHeight?: number }
 
@@ -84,7 +84,7 @@ export function UtxoBubbleChart({ utxos, tipHeight }: Props) {
         <div className="mt-2 text-xs font-mono min-h-[1.5em] text-muted-foreground">
           {hover ? (
             <>
-              <span className="text-foreground">{satsToTxc(hover.value)} ISK</span>
+              <span className="text-foreground">{satsToIsk(hover.value)} ISK</span>
               {" · "}
               {hover.status.block_height ? `block #${hover.status.block_height.toLocaleString()}` : "mempool"}
               {" · "}

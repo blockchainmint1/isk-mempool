@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { shortHash, timeAgo, satsToTxc } from "@/lib/isk/format";
+import { shortHash, timeAgo, satsToIsk } from "@/lib/isk/format";
 import type { Tx } from "@/lib/isk/esplora";
 import { txFeeRate } from "@/lib/isk/esplora";
 import { isOpReturn } from "@/lib/isk/omni";
@@ -29,7 +29,7 @@ export function TxListRow({ tx }: { tx: Tx }) {
               Coinbase
             </span>
           )}
-          <span className="font-mono text-xs text-foreground">{satsToTxc(totalOut)} ISK</span>
+          <span className="font-mono text-xs text-foreground">{satsToIsk(totalOut)} ISK</span>
         </div>
       </div>
       <div className="mt-1 flex items-center justify-between text-[11px] text-muted-foreground font-mono">

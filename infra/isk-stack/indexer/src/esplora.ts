@@ -11,7 +11,7 @@ import {
   getRawMempoolVerbose,
   getMempoolInfo,
   estimateSmartFee,
-  feerateTxcKvbToSatVb,
+  feerateIskKvbToSatVb,
   getRawTx,
   rpc,
   RpcError,
@@ -746,8 +746,8 @@ app.get("/mempool", async (_req, reply) => {
     // Group into fee-rate buckets in sat/vB.
     const buckets: Array<{ feerate: number; vsize: number }> = [];
     for (const [, e] of Object.entries(entries)) {
-      const feeTxc = e.fees?.base ?? e.fee ?? 0;
-      const feeSats = Math.round(feeTxc * 1e8);
+      const feeIsk = e.fees?.base ?? e.fee ?? 0;
+      const feeSats = Math.round(feeIsk * 1e8);
       const vs = e.vsize || e.size || 0;
       if (vs <= 0) continue;
       count++;
@@ -806,8 +806,8 @@ app.get("/mempool/recent", async (_req, reply) => {
       .slice(0, 10);
     const out: unknown[] = [];
     for (const { txid, e } of rows) {
-      const feeTxc = e.fees?.base ?? e.fee ?? 0;
-      const feeSats = Math.round(feeTxc * 1e8);
+      const feeIsk = e.fees?.base ?? e.fee ?? 0;
+      const feeSats = Math.round(feeIsk * 1e8);
       let value = 0;
       try {
         const tx = await getRawTx(txid);
@@ -841,7 +841,7 @@ app.get("/fee-estimates", async (_req, reply) => {
   try {
     const info = await getMempoolInfo().catch(() => null);
     const floor =
-      feerateTxcKvbToSatVb(
+      feerateIskKvbToSatVb(
         Math.max(info?.mempoolminfee ?? 0, info?.minrelaytxfee ?? 0),
       ) ?? 1;
     const out: Record<string, number> = {};
@@ -849,7 +849,7 @@ app.get("/fee-estimates", async (_req, reply) => {
       let rate: number | null = null;
       try {
         const est = await estimateSmartFee(t);
-        rate = feerateTxcKvbToSatVb(est.feerate);
+        rate = feerateIskKvbToSatVb(est.feerate);
       } catch {
         /* fall back below */
       }

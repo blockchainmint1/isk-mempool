@@ -5,7 +5,7 @@ import { StatTile } from "@/components/explorer/StatTile";
 import { TxFlow } from "@/components/explorer/TxFlow";
 import { TxFlowDiagram } from "@/components/explorer/TxFlowDiagram";
 import { UsdValue } from "@/components/explorer/UsdValue";
-import { formatBytes, formatDateTime, formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/isk/format";
+import { formatBytes, formatDateTime, formatNumber, satsToIsk, shortHash, timeAgo } from "@/lib/isk/format";
 
 
 export const Route = createFileRoute("/tx/$txid")({
@@ -73,15 +73,15 @@ function TxPage() {
       <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-3">
         <StatTile
           label="Fee"
-          value={<>{satsToTxc(t.fee)} ISK</>}
+          value={<>{satsToIsk(t.fee)} ISK</>}
           hint={<><span>{fr.toFixed(2)} sat/vB</span> · <UsdValue sats={t.fee} hideZero /></>}
         />
         <StatTile label="Size" value={formatBytes(t.size)} hint={`vsize ${(t.weight / 4).toFixed(0)}`} />
         <StatTile label="Weight" value={`${formatNumber(t.weight)} wu`} />
         <StatTile
           label="Total out"
-          value={<>{satsToTxc(totalOut)} ISK</>}
-          hint={<><UsdValue sats={totalOut} /> · {t.vin[0]?.is_coinbase ? "coinbase issuance" : `in ${satsToTxc(totalIn)}`}</>}
+          value={<>{satsToIsk(totalOut)} ISK</>}
+          hint={<><UsdValue sats={totalOut} /> · {t.vin[0]?.is_coinbase ? "coinbase issuance" : `in ${satsToIsk(totalIn)}`}</>}
         />
         <StatTile
           label="Time"

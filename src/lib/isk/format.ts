@@ -2,7 +2,7 @@ import { ISK_NETWORK } from "./network";
 
 const SATS = ISK_NETWORK.satsPerCoin;
 
-export function satsToTxc(sats: number): string {
+export function satsToIsk(sats: number): string {
   if (sats === 0) return "0";
   const sign = sats < 0 ? "-" : "";
   const abs = Math.abs(sats);
@@ -13,8 +13,8 @@ export function satsToTxc(sats: number): string {
   return `${sign}${whole.toLocaleString()}.${fracStr}`;
 }
 
-export function formatTxc(sats: number, suffix = " ISK"): string {
-  return `${satsToTxc(sats)}${suffix}`;
+export function formatIsk(sats: number, suffix = " ISK"): string {
+  return `${satsToIsk(sats)}${suffix}`;
 }
 
 export function formatBytes(n: number): string {

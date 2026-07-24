@@ -6,7 +6,7 @@ import {
 import { esplora, type BlockSummary } from "@/lib/isk/esplora";
 import { StatTile } from "@/components/explorer/StatTile";
 import { NetworkDifficultyChart } from "@/components/explorer/NetworkDifficultyChart";
-import { formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/isk/format";
+import { formatNumber, satsToIsk, shortHash, timeAgo } from "@/lib/isk/format";
 
 const POOL_COLORS = [
   "var(--color-fee-6)", "var(--color-fee-5)", "var(--color-fee-4)",
@@ -224,13 +224,13 @@ function MiningPage() {
               <div>
                 <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Avg reward</div>
                 <div className="font-mono text-2xl text-foreground">
-                  {satsToTxc(Math.round(rewardStats.avgReward))} <span className="text-sm text-muted-foreground">ISK</span>
+                  {satsToIsk(Math.round(rewardStats.avgReward))} <span className="text-sm text-muted-foreground">ISK</span>
                 </div>
               </div>
               <div>
                 <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Avg fees / block</div>
                 <div className="font-mono text-lg text-foreground">
-                  {satsToTxc(Math.round(rewardStats.avgFees))} <span className="text-xs text-muted-foreground">ISK</span>
+                  {satsToIsk(Math.round(rewardStats.avgFees))} <span className="text-xs text-muted-foreground">ISK</span>
                 </div>
               </div>
               <div className="pt-2 border-t border-border text-[11px] text-muted-foreground">
@@ -276,7 +276,7 @@ function MiningPage() {
                   <td className="px-3 py-2 text-muted-foreground">{timeAgo(b.timestamp)}</td>
                   <td className="px-3 py-2">{b.extras?.pool?.name ?? "—"}</td>
                   <td className="px-3 py-2">{b.tx_count}</td>
-                  <td className="px-3 py-2">{b.extras?.reward != null ? satsToTxc(b.extras.reward) : "—"}</td>
+                  <td className="px-3 py-2">{b.extras?.reward != null ? satsToIsk(b.extras.reward) : "—"}</td>
                   <td className="px-3 py-2">
                     <Link to="/block/$hash" params={{ hash: b.id }} className="text-muted-foreground hover:text-primary">
                       {shortHash(b.id)}

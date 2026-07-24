@@ -5,7 +5,7 @@ import { esplora } from "@/lib/isk/esplora";
 import { StatTile } from "@/components/explorer/StatTile";
 import { UsdValue } from "@/components/explorer/UsdValue";
 import { TxListRow } from "@/components/explorer/TxListRow";
-import { formatBytes, formatDateTime, formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/isk/format";
+import { formatBytes, formatDateTime, formatNumber, satsToIsk, shortHash, timeAgo } from "@/lib/isk/format";
 
 export const Route = createFileRoute("/block/$hash")({
   head: ({ params }) => ({
@@ -47,7 +47,7 @@ function BlockPage() {
             <StatTile
               label="Pool"
               value={b.extras?.pool?.name ?? "Unknown"}
-              hint={b.extras?.reward != null ? <>{satsToTxc(b.extras.reward)} ISK · <UsdValue sats={b.extras.reward} /></> : undefined}
+              hint={b.extras?.reward != null ? <>{satsToIsk(b.extras.reward)} ISK · <UsdValue sats={b.extras.reward} /></> : undefined}
             />
             <StatTile
               label="Median fee"

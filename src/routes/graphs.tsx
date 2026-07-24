@@ -5,7 +5,7 @@ import {
   AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from "recharts";
 import { esplora, type BlockSummary } from "@/lib/isk/esplora";
-import { formatBytes, satsToTxc } from "@/lib/isk/format";
+import { formatBytes, satsToIsk } from "@/lib/isk/format";
 
 type Window = "1d" | "1w" | "1m" | "3m";
 
@@ -168,10 +168,10 @@ function GraphsPage() {
             <AreaChart data={data}>
               <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" />
               <XAxis dataKey="height" stroke="var(--color-muted-foreground)" fontSize={10} />
-              <YAxis stroke="var(--color-muted-foreground)" fontSize={10} tickFormatter={(v) => satsToTxc(v)} />
+              <YAxis stroke="var(--color-muted-foreground)" fontSize={10} tickFormatter={(v) => satsToIsk(v)} />
               <Tooltip
                 contentStyle={{ background: "var(--color-popover)", border: "1px solid var(--color-border)", borderRadius: 6 }}
-                formatter={(v: number) => `${satsToTxc(Math.round(v))} ISK`}
+                formatter={(v: number) => `${satsToIsk(Math.round(v))} ISK`}
               />
               <Area type="monotone" dataKey="reward" stroke="var(--color-success)" fill="var(--color-success)" fillOpacity={0.2} />
             </AreaChart>
@@ -181,10 +181,10 @@ function GraphsPage() {
             <AreaChart data={data}>
               <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" />
               <XAxis dataKey="height" stroke="var(--color-muted-foreground)" fontSize={10} />
-              <YAxis stroke="var(--color-muted-foreground)" fontSize={10} tickFormatter={(v) => satsToTxc(v)} />
+              <YAxis stroke="var(--color-muted-foreground)" fontSize={10} tickFormatter={(v) => satsToIsk(v)} />
               <Tooltip
                 contentStyle={{ background: "var(--color-popover)", border: "1px solid var(--color-border)", borderRadius: 6 }}
-                formatter={(v: number) => `${satsToTxc(Math.round(v))} ISK`}
+                formatter={(v: number) => `${satsToIsk(Math.round(v))} ISK`}
               />
               <Area type="monotone" dataKey="fees" stroke="var(--color-fee-6)" fill="var(--color-fee-6)" fillOpacity={0.2} />
             </AreaChart>

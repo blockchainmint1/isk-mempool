@@ -156,7 +156,7 @@ export const estimateSmartFee = (target: number) =>
   rpc<RpcSmartFee>("estimatesmartfee", [target, "CONSERVATIVE"]);
 
 /** Convert a ISK/kvB feerate (Core convention) to sat/vB. */
-export function feerateTxcKvbToSatVb(iskPerKvB: number | undefined): number | null {
+export function feerateIskKvbToSatVb(iskPerKvB: number | undefined): number | null {
   if (!iskPerKvB || !Number.isFinite(iskPerKvB) || iskPerKvB <= 0) return null;
   // ISK per kvB → sats per kvB → sats per vB
   return (iskPerKvB * 1e8) / 1000;

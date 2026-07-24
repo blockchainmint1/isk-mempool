@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { hierarchy, treemap, treemapSquarify } from "d3-hierarchy";
 import { esplora } from "@/lib/isk/esplora";
 import { useMempoolFeed } from "@/lib/isk/ws";
-import { feeBucket, formatBytes, formatNumber, satsToTxc, shortHash } from "@/lib/isk/format";
+import { feeBucket, formatBytes, formatNumber, satsToIsk, shortHash } from "@/lib/isk/format";
 import { cn } from "@/lib/utils";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -144,7 +144,7 @@ function BlockVizPage() {
       <section className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
         <Stat label="Transactions" value={formatNumber(blockTxs.length)} />
         <Stat label="Block weight" value={formatBytes(totals.vsize)} />
-        <Stat label="Total fees" value={`${satsToTxc(totals.fee)} ISK`} />
+        <Stat label="Total fees" value={`${satsToIsk(totals.fee)} ISK`} />
         <Stat
           label="Median fee"
           value={summary ? `${summary.medianFee.toFixed(1)} sat/vB` : "—"}
@@ -218,7 +218,7 @@ function BlockVizPage() {
             <div className="text-muted-foreground">
               {(hover.vsize > 0 ? hover.fee / hover.vsize : 0).toFixed(2)} sat/vB
             </div>
-            <div className="text-muted-foreground">{hover.vsize} vB · {satsToTxc(hover.value)} ISK</div>
+            <div className="text-muted-foreground">{hover.vsize} vB · {satsToIsk(hover.value)} ISK</div>
           </div>
         )}
       </section>
@@ -272,8 +272,8 @@ function BlockVizPage() {
                     </div>
                     <div className="text-right text-accent">{feeRate.toFixed(2)} sat/vB</div>
                     <div className="text-right text-muted-foreground">{t.vsize.toLocaleString()} vB</div>
-                    <div className="text-right text-muted-foreground">{satsToTxc(t.fee)}</div>
-                    <div className="text-right">{satsToTxc(t.value)} ISK</div>
+                    <div className="text-right text-muted-foreground">{satsToIsk(t.fee)}</div>
+                    <div className="text-right">{satsToIsk(t.value)} ISK</div>
                   </Link>
                 );
               })}

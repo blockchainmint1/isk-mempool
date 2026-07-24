@@ -7,7 +7,7 @@ import { addressBalanceSats, esplora } from "@/lib/isk/esplora";
 import { StatTile } from "@/components/explorer/StatTile";
 import { UsdValue } from "@/components/explorer/UsdValue";
 import { TxListRow } from "@/components/explorer/TxListRow";
-import { formatNumber, satsToTxc, timeAgo } from "@/lib/isk/format";
+import { formatNumber, satsToIsk, timeAgo } from "@/lib/isk/format";
 import { BalanceHistoryChart } from "@/components/address/BalanceHistoryChart";
 import { UtxoBubbleChart } from "@/components/address/UtxoBubbleChart";
 import { ActivityHeatmap } from "@/components/address/ActivityHeatmap";
@@ -152,8 +152,8 @@ function AddressPage() {
 
           {info.data && bal && (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
-              <StatTile label="Balance" value={`${satsToTxc(bal.total)} ISK`} hint={<><UsdValue sats={bal.total} />{bal.unconfirmed !== 0 ? <> · {satsToTxc(bal.unconfirmed)} pending</> : null}</>} />
-              <StatTile label="Total received" value={`${satsToTxc(info.data.chain_stats.funded_txo_sum)} ISK`} hint={<UsdValue sats={info.data.chain_stats.funded_txo_sum} />} />
+              <StatTile label="Balance" value={`${satsToIsk(bal.total)} ISK`} hint={<><UsdValue sats={bal.total} />{bal.unconfirmed !== 0 ? <> · {satsToIsk(bal.unconfirmed)} pending</> : null}</>} />
+              <StatTile label="Total received" value={`${satsToIsk(info.data.chain_stats.funded_txo_sum)} ISK`} hint={<UsdValue sats={info.data.chain_stats.funded_txo_sum} />} />
               <StatTile label="Transactions" value={formatNumber(info.data.chain_stats.tx_count + info.data.mempool_stats.tx_count)} />
               <StatTile label="UTXOs" value={utxos.data ? formatNumber(utxos.data.length) : "—"} hint={allTxs.length ? `last seen ${timeAgo(allTxs[0]?.status.block_time)}` : undefined} />
             </div>

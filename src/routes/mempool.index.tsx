@@ -5,7 +5,7 @@ import { esplora } from "@/lib/isk/esplora";
 import { MempoolBlocksViz } from "@/components/explorer/MempoolBlocksViz";
 import { FeeGauge } from "@/components/explorer/FeeGauge";
 import { StatTile } from "@/components/explorer/StatTile";
-import { formatBytes, formatNumber, satsToTxc, shortHash } from "@/lib/isk/format";
+import { formatBytes, formatNumber, satsToIsk, shortHash } from "@/lib/isk/format";
 import { Activity, Clock, Zap } from "lucide-react";
 
 export const Route = createFileRoute("/mempool/")({
@@ -78,7 +78,7 @@ function MempoolPage() {
         />
         <StatTile
           label="Total fees waiting"
-          value={feed.mempool ? `${satsToTxc(feed.mempool.total_fee)} ISK` : "—"}
+          value={feed.mempool ? `${satsToIsk(feed.mempool.total_fee)} ISK` : "—"}
           hint="if all confirmed"
         />
         <StatTile
@@ -163,7 +163,7 @@ function MempoolPage() {
                   <div className="flex items-center gap-4 flex-shrink-0 font-mono">
                     <span className="text-muted-foreground">{t.vsize} vB</span>
                     <span className="text-accent">{feeRate.toFixed(2)} sat/vB</span>
-                    <span className="text-foreground">{satsToTxc(t.value)} ISK</span>
+                    <span className="text-foreground">{satsToIsk(t.value)} ISK</span>
                   </div>
                 </Link>
               );

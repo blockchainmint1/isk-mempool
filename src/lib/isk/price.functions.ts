@@ -50,7 +50,7 @@ async function fetchFromCmc(apiKey: string): Promise<IskPrice> {
   };
 }
 
-export const getTxcPrice = createServerFn({ method: "GET" }).handler(
+export const getIskPrice = createServerFn({ method: "GET" }).handler(
   async (): Promise<IskPrice | null> => {
     const apiKey = process.env.CMC_API_KEY;
     if (!apiKey) return null;
@@ -64,7 +64,7 @@ export const getTxcPrice = createServerFn({ method: "GET" }).handler(
       g.__iskPriceCache = { data, fetchedAt: now };
       return data;
     } catch (e) {
-      console.error("getTxcPrice failed", e);
+      console.error("getIskPrice failed", e);
       // Serve stale cache if we have it
       return cached?.data ?? null;
     }

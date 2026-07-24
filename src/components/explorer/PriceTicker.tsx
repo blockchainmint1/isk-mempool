@@ -1,8 +1,8 @@
 import { TrendingDown, TrendingUp } from "lucide-react";
-import { useTxcPrice } from "@/hooks/use-isk-price";
+import { useIskPrice } from "@/hooks/use-isk-price";
 
 export function PriceTicker() {
-  const q = useTxcPrice();
+  const q = useIskPrice();
   const p = q.data;
   if (!p) return null;
   const up = p.change24h >= 0;

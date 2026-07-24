@@ -8,7 +8,7 @@ import { FeeGauge } from "@/components/explorer/FeeGauge";
 import { StatTile } from "@/components/explorer/StatTile";
 import { SearchBar } from "@/components/explorer/SearchBar";
 import { NetworkDifficultyChart } from "@/components/explorer/NetworkDifficultyChart";
-import { formatBytes, formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/isk/format";
+import { formatBytes, formatNumber, satsToIsk, shortHash, timeAgo } from "@/lib/isk/format";
 import { Activity, Clock, Zap } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -199,7 +199,7 @@ function RecentTransactions() {
                 <div className="flex items-center gap-4 flex-shrink-0 font-mono">
                   <span className="text-muted-foreground hidden sm:inline">{t.vsize} vB</span>
                   <span className="text-accent">{feeRate.toFixed(2)} sat/vB</span>
-                  <span className="text-foreground">{satsToTxc(t.value)} ISK</span>
+                  <span className="text-foreground">{satsToIsk(t.value)} ISK</span>
                 </div>
               </Link>
             );
