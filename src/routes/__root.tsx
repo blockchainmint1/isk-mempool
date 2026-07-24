@@ -179,23 +179,30 @@ function Footer() {
           <div className="font-display text-xs uppercase mb-2 text-muted-foreground">Ecosystem</div>
           <ul className="space-y-1">
             <li><a href="https://iskandercoin.com" className="hover:text-primary" target="_blank" rel="noreferrer">iskandercoin.com</a></li>
-            <li><a href="https://honest.money" className="hover:text-primary" target="_blank" rel="noreferrer">honest.money</a></li>
+            <li><a href="https://honest.money" className="hover:text-primary" target="_blank" rel="noreferrer">Part of the honest.money ecosystem</a></li>
+            <li><a href="https://texitcoin.org/build" className="hover:text-primary" target="_blank" rel="noreferrer">Build docs (chain + Omni L2)</a></li>
             <li><a href="https://cryptopop.asia/api" className="hover:text-primary" target="_blank" rel="noreferrer">L2 docs (POP)</a></li>
-            <li><a href="https://imaginenation.com/api" className="hover:text-primary" target="_blank" rel="noreferrer">ImagineNation API</a></li>
           </ul>
         </div>
         <div>
           <div className="font-display text-xs uppercase mb-2 text-muted-foreground">Network</div>
           <ul className="space-y-1 font-mono text-xs">
-            <li>P2PKH prefix: <span className="text-foreground">0x42 (T…)</span></li>
+            <li>P2PKH prefix: <span className="text-foreground">0x2d (K…)</span></li>
+            <li>Bech32 HRP: <span className="text-foreground">isk1…</span></li>
             <li>Block time: <span className="text-foreground">~3 min</span></li>
             <li>L2: <span className="text-foreground">Omni Layer</span></li>
+          </ul>
+          <ul className="space-y-1 mt-3">
+            <li><Link to="/manifesto" className="hover:text-primary">Manifesto</Link></li>
+            <li><Link to="/terms" className="hover:text-primary">Terms</Link></li>
+            <li><Link to="/privacy" className="hover:text-primary">Privacy</Link></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-border py-3 text-center text-[11px] text-muted-foreground">
-        Iskander Coin · Mined in Texas, by individuals.
+        Iskander Coin · Honest money, mined by individuals.
       </div>
+
     </footer>
   );
 }
