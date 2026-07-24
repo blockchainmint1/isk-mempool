@@ -115,8 +115,9 @@ function Header() {
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4">
         <Link to="/" className="flex items-center gap-2 flex-shrink-0">
           <div className="size-7 rounded-sm bg-primary flex items-center justify-center font-display font-bold text-primary-foreground shadow-glow-red">
-            T
+            K
           </div>
+
           <div className="font-display tracking-wide text-base hidden sm:block">
             ISK<span className="text-primary">.</span>MEMPOOL
           </div>
