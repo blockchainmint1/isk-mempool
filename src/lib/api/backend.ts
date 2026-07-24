@@ -58,7 +58,7 @@ export async function proxy(
  * broadcast aliases on the frontend domain.
  */
 export async function proxyPost(path: string, request: Request): Promise<Response> {
-  const url = `${BACKEND_URL}${path}`;
+  const url = `${backendUrl()}${path}`;
   let res: Response;
   try {
     res = await fetch(url, {
