@@ -8,7 +8,7 @@ export const Route = createFileRoute("/api/v1/tx/$txid/hex")({
       OPTIONS: optionsHandler,
       GET: async ({ params }) => {
         if (!/^[0-9a-fA-F]{64}$/.test(params.txid)) return errorResponse("Invalid txid", 400);
-        return proxy(`/v1/tx/${params.txid}/hex`, { cacheSeconds: 60 });
+        return proxy(`/tx/${params.txid}/hex`, { cacheSeconds: 60 });
       },
     },
   },

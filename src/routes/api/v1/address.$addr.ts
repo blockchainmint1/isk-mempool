@@ -10,7 +10,7 @@ export const Route = createFileRoute("/api/v1/address/$addr")({
       OPTIONS: optionsHandler,
       GET: async ({ params }) => {
         if (!isAddr(params.addr)) return errorResponse("Invalid address", 400);
-        return proxy(`/v1/address/${params.addr}`, { cacheSeconds: 5 });
+        return proxy(`/address/${params.addr}`, { cacheSeconds: 5 });
       },
     },
   },

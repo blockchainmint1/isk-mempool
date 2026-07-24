@@ -6,7 +6,7 @@ export const Route = createFileRoute("/api/v1/fee-estimates")({
   server: {
     handlers: {
       OPTIONS: optionsHandler,
-      GET: async () => proxy("/v1/fee-estimates", { cacheSeconds: 15 }),
+      GET: async () => proxy("/fee-estimates", { cacheSeconds: 15 }),
     },
   },
 });

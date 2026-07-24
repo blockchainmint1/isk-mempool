@@ -10,7 +10,7 @@ export const Route = createFileRoute("/api/v1/tx/$txid")({
       OPTIONS: optionsHandler,
       GET: async ({ params }) => {
         if (!isTxid(params.txid)) return errorResponse("Invalid txid", 400);
-        return proxy(`/v1/tx/${params.txid}`, { cacheSeconds: 10 });
+        return proxy(`/tx/${params.txid}`, { cacheSeconds: 10 });
       },
     },
   },

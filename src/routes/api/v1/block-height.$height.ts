@@ -9,7 +9,7 @@ export const Route = createFileRoute("/api/v1/block-height/$height")({
       GET: async ({ params }) => {
         const h = Number(params.height);
         if (!Number.isFinite(h) || h < 0) return errorResponse("Invalid height", 400);
-        return proxy(`/v1/block-height/${h}`, { cacheSeconds: 60 });
+        return proxy(`/block-height/${h}`, { cacheSeconds: 60 });
       },
     },
   },
