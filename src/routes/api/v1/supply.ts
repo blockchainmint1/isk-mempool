@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { optionsHandler, jsonResponse, errorResponse } from "@/lib/api/cors";
+import { indexerUrl } from "@/lib/api/backend";
+
 
 // Real Iskander Coin circulating supply — sum of every unspent output currently
 // tracked by our indexer (the `balances` table). The previous version of
