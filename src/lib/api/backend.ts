@@ -5,7 +5,12 @@ import { CORS_HEADERS, errorResponse } from "./cors";
 // raw mempool REST API. We proxy through here so the public /api/v1
 // surface gets consistent CORS, edge caching, and a stable URL even if
 // the backend hostname ever changes.
-const BACKEND_URL = "https://api.mempool.iskandercoin.com/api";
+// Server-side override: ISK_API_URL (main backend), ISK_INDEXER_URL (custom
+// indexer host serving /address/_richlist, /address/_supply, etc.).
+const backendUrl = () =>
+  process.env.ISK_API_URL || "https://mempool.iskandercoin.com/api";
+export const indexerUrl = () =>
+  process.env.ISK_INDEXER_URL || backendUrl();
 
 /**
  * Proxy a GET to the ISK backend and forward the body back to the client
@@ -14,9 +19,10 @@ const BACKEND_URL = "https://api.mempool.iskandercoin.com/api";
  */
 export async function proxy(
   path: string,
-  opts: { cacheSeconds?: number } = {},
+  opts: { cacheSeconds?: number; indexer?: boolean } = {},
 ): Promise<Response> {
-  const url = `${BACKEND_URL}${path}`;
+  const url = `${opts.indexer ? indexerUrl() : backendUrl()}${path}`;
+
   let res: Response;
   try {
     res = await fetch(url, { headers: { Accept: "application/json, text/plain, */*" } });
