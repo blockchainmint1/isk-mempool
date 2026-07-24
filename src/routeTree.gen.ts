@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as RichlistRouteImport } from './routes/richlist'
 import { Route as MiningRouteImport } from './routes/mining'
 import { Route as MempoolRouteImport } from './routes/mempool'
@@ -76,6 +77,11 @@ import { Route as ApiV1AddressAddrUtxoRouteImport } from './routes/api/v1/addres
 import { Route as ApiV1AddressAddrTxsRouteImport } from './routes/api/v1/address.$addr.txs'
 import { Route as ApiV1AddressAddrBalanceHistoryRouteImport } from './routes/api/v1/address.$addr.balance-history'
 
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RichlistRoute = RichlistRouteImport.update({
   id: '/richlist',
   path: '/richlist',
@@ -421,6 +427,7 @@ export interface FileRoutesByFullPath {
   '/mempool': typeof MempoolRouteWithChildren
   '/mining': typeof MiningRoute
   '/richlist': typeof RichlistRoute
+  '/terms': typeof TermsRoute
   '/address/$addr': typeof AddressAddrRoute
   '/api/fee-estimates': typeof ApiFeeEstimatesRoute
   '/api/tx': typeof ApiTxRouteWithChildren
@@ -488,6 +495,7 @@ export interface FileRoutesByTo {
   '/manifesto': typeof ManifestoRoute
   '/mining': typeof MiningRoute
   '/richlist': typeof RichlistRoute
+  '/terms': typeof TermsRoute
   '/address/$addr': typeof AddressAddrRoute
   '/api/fee-estimates': typeof ApiFeeEstimatesRoute
   '/api/tx': typeof ApiTxRouteWithChildren
@@ -557,6 +565,7 @@ export interface FileRoutesById {
   '/mempool': typeof MempoolRouteWithChildren
   '/mining': typeof MiningRoute
   '/richlist': typeof RichlistRoute
+  '/terms': typeof TermsRoute
   '/address/$addr': typeof AddressAddrRoute
   '/api/fee-estimates': typeof ApiFeeEstimatesRoute
   '/api/tx': typeof ApiTxRouteWithChildren
@@ -627,6 +636,7 @@ export interface FileRouteTypes {
     | '/mempool'
     | '/mining'
     | '/richlist'
+    | '/terms'
     | '/address/$addr'
     | '/api/fee-estimates'
     | '/api/tx'
@@ -694,6 +704,7 @@ export interface FileRouteTypes {
     | '/manifesto'
     | '/mining'
     | '/richlist'
+    | '/terms'
     | '/address/$addr'
     | '/api/fee-estimates'
     | '/api/tx'
@@ -762,6 +773,7 @@ export interface FileRouteTypes {
     | '/mempool'
     | '/mining'
     | '/richlist'
+    | '/terms'
     | '/address/$addr'
     | '/api/fee-estimates'
     | '/api/tx'
@@ -831,6 +843,7 @@ export interface RootRouteChildren {
   MempoolRoute: typeof MempoolRouteWithChildren
   MiningRoute: typeof MiningRoute
   RichlistRoute: typeof RichlistRoute
+  TermsRoute: typeof TermsRoute
   AddressAddrRoute: typeof AddressAddrRoute
   ApiFeeEstimatesRoute: typeof ApiFeeEstimatesRoute
   ApiTxRoute: typeof ApiTxRouteWithChildren
@@ -872,6 +885,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/richlist': {
       id: '/richlist'
       path: '/richlist'
@@ -1462,6 +1482,7 @@ const rootRouteChildren: RootRouteChildren = {
   MempoolRoute: MempoolRouteWithChildren,
   MiningRoute: MiningRoute,
   RichlistRoute: RichlistRoute,
+  TermsRoute: TermsRoute,
   AddressAddrRoute: AddressAddrRoute,
   ApiFeeEstimatesRoute: ApiFeeEstimatesRoute,
   ApiTxRoute: ApiTxRouteWithChildren,
