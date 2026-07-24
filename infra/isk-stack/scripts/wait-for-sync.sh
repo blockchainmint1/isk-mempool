@@ -1,25 +1,26 @@
 #!/usr/bin/env bash
-# Polls iskandercoind until verificationprogress >= 0.9999, then reports
-# indexer + mempool-api health. Run after `docker compose up -d`.
+# Polls the HOST iskandercoind until verificationprogress >= 0.9999, then
+# reports indexer + mempool-api health. Run after `docker compose up -d`.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # shellcheck disable=SC1091
 source .env
 
-cli() {
-  docker compose exec -T iskandercoind \
-    iskandercoin-cli -rpcuser="${RPC_USER}" -rpcpassword="${RPC_PASSWORD}" "$@"
+rpc() {
+  curl -fsS --user "${RPC_USER}:${RPC_PASSWORD}" \
+    --data-binary "{\"jsonrpc\":\"1.0\",\"id\":\"w\",\"method\":\"$1\",\"params\":[]}" \
+    -H 'content-type: text/plain;' "http://127.0.0.1:${RPC_PORT}/"
 }
 
-echo "==> Waiting for iskandercoind to accept RPC..."
-until cli getblockchaininfo >/dev/null 2>&1; do sleep 5; done
+echo "==> Waiting for iskandercoind to accept RPC on 127.0.0.1:${RPC_PORT}..."
+until rpc getblockchaininfo >/dev/null 2>&1; do sleep 5; done
 
 echo "==> Syncing chain..."
 while :; do
-  info=$(cli getblockchaininfo 2>/dev/null || cli getblockchaininfo)
-  prog=$(echo "$info" | grep -oE '"verificationprogress": *[0-9.]+' | grep -oE '[0-9.]+$')
-  height=$(echo "$info" | grep -oE '"blocks": *[0-9]+' | grep -oE '[0-9]+$')
+  info=$(rpc getblockchaininfo)
+  prog=$(echo "$info" | grep -oE '"verificationprogress":[0-9.]+' | grep -oE '[0-9.]+$')
+  height=$(echo "$info" | grep -oE '"blocks":[0-9]+' | grep -oE '[0-9]+$')
   printf "    height=%s  progress=%s\r" "$height" "$prog"
   awk "BEGIN{exit !($prog >= 0.9999)}" && { echo; break; }
   sleep 10
