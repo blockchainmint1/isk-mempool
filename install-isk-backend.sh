@@ -496,11 +496,7 @@ echo "    RPC OK"
 echo "==> Running bootstrap ..."
 sudo ./scripts/bootstrap.sh
 
-# ---------- 5. Start the stack ----------
-echo "==> Starting services ..."
-sudo docker compose up -d --build
-
-# ---------- 6. Wait for sync ----------
+# ---------- 5. Wait for sync ----------
 echo "==> Waiting for node + indexer + mempool backend ..."
 ./scripts/wait-for-sync.sh
 
