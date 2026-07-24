@@ -17,9 +17,10 @@ export const Route = createFileRoute("/api/v1/supply")({
       GET: async () => {
         try {
           const res = await fetch(
-            "https://api.mempool.iskandercoin.com/api/v1/address/_supply",
+            `${indexerUrl()}/v1/address/_supply`,
             { headers: { accept: "application/json" } },
           );
+
           if (!res.ok) return errorResponse("Upstream supply unavailable", 502);
           const data = (await res.json()) as {
             computed_at: number;
