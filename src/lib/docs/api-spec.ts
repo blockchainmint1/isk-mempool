@@ -50,7 +50,7 @@ export const REST_GROUPS: EndpointGroup[] = [
         summary: "Balance time-series for the address, computed from every credit/debit in our indexer. `bucket` is `day` (default) or `hour`. Balances in satoshis. Edge-cached 30s.",
         example: `{\n  "address": "TjfL5...",\n  "bucket": "day",\n  "currentBalance": 133126424319495,\n  "indexedTip": 312529,\n  "points": 142,\n  "history": [\n    { "t": 1768435200, "balance": 100000000000, "delta": 100000000000 },\n    { "t": 1768521600, "balance": 102500000000, "delta": 2500000000 }\n  ]\n}` },
       { method: "GET", path: "/api/v1/richlist?limit=100", summary: "Top N addresses by confirmed unspent balance (max 500). Balances in satoshis. Edge-cached 60s.",
-        example: `{\n  "computed_at": 1781494149,\n  "indexed_tip": 312529,\n  "limit": 5,\n  "total_entries": 5,\n  "entries": [\n    { "address": "txc1q...", "balance": 300765299989780, "utxo_count": 1 }\n  ]\n}` },
+        example: `{\n  "computed_at": 1781494149,\n  "indexed_tip": 312529,\n  "limit": 5,\n  "total_entries": 5,\n  "entries": [\n    { "address": "isk1q...", "balance": 300765299989780, "utxo_count": 1 }\n  ]\n}` },
     ],
   },
   {
@@ -81,12 +81,12 @@ export const REST_GROUPS: EndpointGroup[] = [
     ],
   },
   {
-    id: "txc-extras",
-    title: "TXC extras",
-    description: "TEXITcoin-specific additions on top of the mempool API.",
+    id: "isk-extras",
+    title: "ISK extras",
+    description: "Iskander Coin-specific additions on top of the mempool API.",
     endpoints: [
-      { method: "GET", path: "/api/v1/price", summary: "Live TXC price from CoinMarketCap (cached 60s).",
-        example: `{\n  "usd": 0.0961,\n  "change24h": 2.34,\n  "marketCap": 1200000,\n  "volume24h": 9421,\n  "updatedAt": "2026-06-14T10:30:00Z",\n  "source": "coinmarketcap"\n}` },
+      { method: "GET", path: "/api/v1/price", summary: "Live ISK price from CoinMarketCap (cached 60s).",
+        example: `{\n  "usd": 0.0961,\n  "change24h": 2.34,\n  "marketCap": 1200000,\n  "volume24h": 9421,\n  "updatedAt": "2026-06-14T10:30:00Z",\n  "source": "bitmart"\n}` },
       { method: "GET", path: "/api/v1/supply", summary: "Approximate circulating supply derived from the emission schedule.",
         example: `{ "height": 312188, "circulating": 21300000, "max": 50000000 }` },
       { method: "GET", path: "/api/v1/omni/tx/:txid", summary: "Decoded Omni-Layer payload (if the tx contains an Omni OP_RETURN)." },
@@ -98,9 +98,9 @@ export const WS_GROUPS: EndpointGroup[] = [
   {
     id: "ws-connect",
     title: "Connecting",
-    description: "Connect to the mempool-style WebSocket. Same subprotocol as mempool.space. Base URL: https://api.mempool.texitcoin.org",
+    description: "Connect to the mempool-style WebSocket. Same subprotocol as mempool.space. Base URL: https://mempool.iskandercoin.com",
     endpoints: [
-      { method: "WS", path: "wss://api.mempool.texitcoin.org/api/v1/ws", summary: "Open a WebSocket connection." },
+      { method: "WS", path: "wss://api.mempool.iskandercoin.com/api/v1/ws", summary: "Open a WebSocket connection." },
     ],
   },
   {

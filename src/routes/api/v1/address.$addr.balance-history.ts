@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { proxy } from "@/lib/api/backend";
 import { optionsHandler, errorResponse } from "@/lib/api/cors";
 
-// Backed by the TXC indexer (infra/txc-stack/indexer). Computes a balance
+// Backed by the ISK indexer (infra/isk-stack/indexer). Computes a balance
 // time-series for an address from every credit/debit event in our DB —
 // far more accurate than walking a recent page of txs in the browser.
 export const Route = createFileRoute("/api/v1/address/$addr/balance-history")({

@@ -1,9 +1,9 @@
-// OP_RETURN parser for TEXITcoin / Omni-Layer payloads.
+// OP_RETURN parser for Iskander Coin / Omni-Layer payloads.
 //
 // Omni-Layer encodes token operations inside an OP_RETURN output. The first
 // four bytes of the payload are the ASCII magic "omni" (0x6f 0x6d 0x6e 0x69).
 // What follows is a big-endian binary record: u16 version, u16 type, then
-// type-specific fields. We decode the common types documented in the TXC L2
+// type-specific fields. We decode the common types documented in the ISK L2
 // guide at cryptopop.asia/api + imaginenation.com/api.
 //
 // Anything else (BIP47 payment codes, plain "TXT" memos, unknown protocols)

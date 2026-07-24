@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
-import { feeBucket } from "@/lib/txc/format";
-import type { FeeRecommendations } from "@/lib/txc/esplora";
+import { feeBucket } from "@/lib/isk/format";
+import type { FeeRecommendations } from "@/lib/isk/esplora";
 
 interface Props {
   fees: FeeRecommendations | null;

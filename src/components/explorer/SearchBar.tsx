@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search } from "lucide-react";
-import { classifySearch } from "@/lib/txc/format";
-import { esplora } from "@/lib/txc/esplora";
+import { classifySearch } from "@/lib/isk/format";
+import { esplora } from "@/lib/isk/esplora";
 
 interface Props {
   variant?: "header" | "hero";
@@ -28,7 +28,7 @@ export function SearchBar({ variant = "header", autoFocus = false }: Props) {
         navigate({ to: "/block/$hash", params: { hash } });
       } else if (kind === "address") {
         // bech32 addresses are canonically lowercase
-        const addr = /^txc1/i.test(q) ? q.toLowerCase() : q;
+        const addr = /^isk1/i.test(q) ? q.toLowerCase() : q;
         navigate({ to: "/address/$addr", params: { addr } });
       } else if (kind === "hash") {
         navigate({ to: "/block/$hash", params: { hash: q.toLowerCase() } });
@@ -46,7 +46,7 @@ export function SearchBar({ variant = "header", autoFocus = false }: Props) {
           }
         }
       } else {
-        setErr("Enter a block height, hash, txid, or TXC address.");
+        setErr("Enter a block height, hash, txid, or ISK address.");
       }
     } catch (e: unknown) {
       setErr(e instanceof Error ? e.message : "Lookup failed.");
@@ -64,7 +64,7 @@ export function SearchBar({ variant = "header", autoFocus = false }: Props) {
           autoFocus={autoFocus}
           value={value}
           onChange={(e) => { setValue(e.target.value); setErr(null); }}
-          placeholder="Search block height, hash, txid, or address (T… or txc1…)"
+          placeholder="Search block height, hash, txid, or address (K… or isk1…)"
           className={
             isHero
               ? "w-full pl-10 pr-28 py-3.5 rounded-md surface-2 border border-border focus:border-primary focus:outline-none font-mono text-sm"

@@ -14,10 +14,10 @@ type RichlistResponse = {
 export const Route = createFileRoute("/richlist")({
   head: () => ({
     meta: [
-      { title: "TXC Richlist — Top 100 Wallets | TXC Mempool" },
-      { name: "description", content: "Top 100 TEXITcoin wallets ranked by confirmed unspent balance. Live data from the on-chain address indexer." },
-      { property: "og:title", content: "TXC Richlist — Top 100 Wallets" },
-      { property: "og:description", content: "Top 100 TEXITcoin wallets ranked by confirmed unspent balance." },
+      { title: "ISK Richlist — Top 100 Wallets | ISK Mempool" },
+      { name: "description", content: "Top 100 Iskander Coin wallets ranked by confirmed unspent balance. Live data from the on-chain address indexer." },
+      { property: "og:title", content: "ISK Richlist — Top 100 Wallets" },
+      { property: "og:description", content: "Top 100 Iskander Coin wallets ranked by confirmed unspent balance." },
     ],
   }),
   component: RichlistPage,
@@ -25,9 +25,9 @@ export const Route = createFileRoute("/richlist")({
 
 const SAT = 100_000_000;
 
-function fmtTxc(sats: number) {
-  const txc = sats / SAT;
-  return txc.toLocaleString(undefined, { maximumFractionDigits: 8 });
+function fmtIsk(sats: number) {
+  const isk = sats / SAT;
+  return isk.toLocaleString(undefined, { maximumFractionDigits: 8 });
 }
 
 function fmtAgo(unix: number) {
@@ -56,17 +56,17 @@ function RichlistPage() {
       <div className="mb-6">
         <div className="text-[10px] uppercase tracking-widest text-muted-foreground">On-chain</div>
         <h1 className="font-display text-3xl md:text-4xl font-semibold mt-1 flex items-center gap-2">
-          <Trophy className="size-7 text-accent" /> TXC Richlist
+          <Trophy className="size-7 text-accent" /> ISK Richlist
         </h1>
         <p className="mt-2 text-sm text-muted-foreground max-w-3xl">
-          Top 100 TEXITcoin addresses ranked by confirmed unspent balance.
+          Top 100 Iskander Coin addresses ranked by confirmed unspent balance.
           Indexed from the chain in real time and cached at the edge for 60 seconds.
         </p>
         {data && (
           <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-muted-foreground font-mono">
             <span>indexed tip: <span className="text-foreground">#{data.indexed_tip.toLocaleString()}</span></span>
             <span>updated: <span className="text-foreground">{fmtAgo(data.computed_at)}</span></span>
-            <span>top {data.total_entries} total: <span className="text-foreground">{fmtTxc(total)} TXC</span></span>
+            <span>top {data.total_entries} total: <span className="text-foreground">{fmtIsk(total)} ISK</span></span>
           </div>
         )}
       </div>
@@ -85,7 +85,7 @@ function RichlistPage() {
               <tr>
                 <th className="text-left px-3 py-2 w-12">#</th>
                 <th className="text-left px-3 py-2">Address</th>
-                <th className="text-right px-3 py-2">Balance (TXC)</th>
+                <th className="text-right px-3 py-2">Balance (ISK)</th>
                 <th className="text-right px-3 py-2 hidden sm:table-cell">UTXOs</th>
                 <th className="text-right px-3 py-2 hidden md:table-cell">Share</th>
               </tr>
@@ -106,7 +106,7 @@ function RichlistPage() {
                         <ExternalLink className="size-3 shrink-0 opacity-60" />
                       </Link>
                     </td>
-                    <td className="px-3 py-2 text-right font-mono tabular-nums">{fmtTxc(e.balance)}</td>
+                    <td className="px-3 py-2 text-right font-mono tabular-nums">{fmtIsk(e.balance)}</td>
                     <td className="px-3 py-2 text-right font-mono tabular-nums text-muted-foreground hidden sm:table-cell">
                       {e.utxo_count.toLocaleString()}
                     </td>

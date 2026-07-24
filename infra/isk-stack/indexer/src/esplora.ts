@@ -11,11 +11,11 @@ import {
   getRawMempoolVerbose,
   getMempoolInfo,
   estimateSmartFee,
-  feerateTxcKvbToSatVb,
+  feerateIskKvbToSatVb,
   getRawTx,
   rpc,
   RpcError,
-  txcToSats,
+  iskToSats,
   voutAddress,
   type RpcBlock,
   type RpcTx,
@@ -176,7 +176,7 @@ async function toEsploraTx(tx: RpcTx, cache: Map<string, RpcTx>): Promise<unknow
 
   let totalOut = 0;
   const vout = tx.vout.map((vo) => {
-    const sats = txcToSats(vo.value);
+    const sats = iskToSats(vo.value);
     totalOut += sats;
     return {
       scriptpubkey: vo.scriptPubKey.hex,
@@ -319,7 +319,7 @@ app.get<{ Querystring: { limit?: string } }>("/address/_richlist", async ({ quer
   };
 });
 
-// GET /address/_supply — real circulating TXC supply computed from the live
+// GET /address/_supply — real circulating ISK supply computed from the live
 // UTXO set (SUM(balance) across the materialized balances table). Sub-ms
 // thanks to the small table + partial index. Cached briefly to avoid
 // repeated scans under load.
@@ -746,8 +746,8 @@ app.get("/mempool", async (_req, reply) => {
     // Group into fee-rate buckets in sat/vB.
     const buckets: Array<{ feerate: number; vsize: number }> = [];
     for (const [, e] of Object.entries(entries)) {
-      const feeTxc = e.fees?.base ?? e.fee ?? 0;
-      const feeSats = Math.round(feeTxc * 1e8);
+      const feeIsk = e.fees?.base ?? e.fee ?? 0;
+      const feeSats = Math.round(feeIsk * 1e8);
       const vs = e.vsize || e.size || 0;
       if (vs <= 0) continue;
       count++;
@@ -806,12 +806,12 @@ app.get("/mempool/recent", async (_req, reply) => {
       .slice(0, 10);
     const out: unknown[] = [];
     for (const { txid, e } of rows) {
-      const feeTxc = e.fees?.base ?? e.fee ?? 0;
-      const feeSats = Math.round(feeTxc * 1e8);
+      const feeIsk = e.fees?.base ?? e.fee ?? 0;
+      const feeSats = Math.round(feeIsk * 1e8);
       let value = 0;
       try {
         const tx = await getRawTx(txid);
-        value = tx.vout.reduce((a, v) => a + txcToSats(v.value), 0);
+        value = tx.vout.reduce((a, v) => a + iskToSats(v.value), 0);
       } catch {
         /* keep value=0 if tx dropped between calls */
       }
@@ -841,7 +841,7 @@ app.get("/fee-estimates", async (_req, reply) => {
   try {
     const info = await getMempoolInfo().catch(() => null);
     const floor =
-      feerateTxcKvbToSatVb(
+      feerateIskKvbToSatVb(
         Math.max(info?.mempoolminfee ?? 0, info?.minrelaytxfee ?? 0),
       ) ?? 1;
     const out: Record<string, number> = {};
@@ -849,7 +849,7 @@ app.get("/fee-estimates", async (_req, reply) => {
       let rate: number | null = null;
       try {
         const est = await estimateSmartFee(t);
-        rate = feerateTxcKvbToSatVb(est.feerate);
+        rate = feerateIskKvbToSatVb(est.feerate);
       } catch {
         /* fall back below */
       }

@@ -1,16 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { esplora } from "@/lib/txc/esplora";
-import { formatBytes, formatNumber, satsToTxc, shortHash, timeAgo } from "@/lib/txc/format";
+import { esplora } from "@/lib/isk/esplora";
+import { formatBytes, formatNumber, satsToIsk, shortHash, timeAgo } from "@/lib/isk/format";
 import { useState } from "react";
 
 export const Route = createFileRoute("/blocks")({
   head: () => ({
     meta: [
-      { title: "Blocks — TXC Mempool Explorer" },
-      { name: "description", content: "Browse recent TEXITcoin blocks: height, age, transactions, size, miner, fees." },
-      { property: "og:title", content: "TEXITcoin Blocks" },
-      { property: "og:description", content: "Recent blocks on the TXC chain." },
+      { title: "Blocks — ISK Mempool Explorer" },
+      { name: "description", content: "Browse recent Iskander Coin blocks: height, age, transactions, size, miner, fees." },
+      { property: "og:title", content: "Iskander Coin Blocks" },
+      { property: "og:description", content: "Recent blocks on the ISK chain." },
     ],
   }),
   component: BlocksPage,
@@ -56,7 +56,7 @@ function BlocksPage() {
                 <td className="px-3 py-2.5 text-muted-foreground">{formatBytes(b.size)}</td>
                 <td className="px-3 py-2.5">{b.extras?.pool?.name ?? "—"}</td>
                 <td className="px-3 py-2.5">{b.extras?.medianFee != null ? b.extras.medianFee.toFixed(1) : "—"}</td>
-                <td className="px-3 py-2.5">{b.extras?.reward != null ? satsToTxc(b.extras.reward) : "—"}</td>
+                <td className="px-3 py-2.5">{b.extras?.reward != null ? satsToIsk(b.extras.reward) : "—"}</td>
                 <td className="px-3 py-2.5">
                   <Link to="/block/$hash" params={{ hash: b.id }} className="text-muted-foreground hover:text-primary">
                     {shortHash(b.id)}

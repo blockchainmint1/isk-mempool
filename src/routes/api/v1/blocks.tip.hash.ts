@@ -6,7 +6,7 @@ export const Route = createFileRoute("/api/v1/blocks/tip/hash")({
   server: {
     handlers: {
       OPTIONS: optionsHandler,
-      GET: async () => proxy("/v1/blocks/tip/hash", { cacheSeconds: 5 }),
+      GET: async () => proxy("/blocks/tip/hash", { cacheSeconds: 5 }),
     },
   },
 });

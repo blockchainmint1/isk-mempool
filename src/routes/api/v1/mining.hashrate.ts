@@ -5,7 +5,7 @@
 //     hashrate = difficulty * 2^32 / avg_block_time
 //
 // Anyone consuming this can do the same math from `/api/v1/blocks` if
-// they don't want to call us. See src/lib/txc/hashrate.ts.
+// they don't want to call us. See src/lib/isk/hashrate.ts.
 
 import { createFileRoute } from "@tanstack/react-router";
 import { CORS_HEADERS, errorResponse, optionsHandler } from "@/lib/api/cors";
@@ -16,9 +16,9 @@ import {
   seriesFromChunks,
   type BlockHeaderLite,
   type Window,
-} from "@/lib/txc/hashrate";
+} from "@/lib/isk/hashrate";
 
-const BACKEND = "https://api.mempool.texitcoin.org/api";
+const BACKEND = () => process.env.ISK_API_URL || "https://mempool.iskandercoin.com/api";
 const VALID_WINDOWS: Window[] = ["1d", "1w", "1m", "3m", "1y"];
 
 interface ApiBlock {
@@ -28,7 +28,7 @@ interface ApiBlock {
 }
 
 async function fetchBlocksAt(height: number): Promise<BlockHeaderLite[]> {
-  const url = `${BACKEND}/v1/blocks/${height}`;
+  const url = `${BACKEND()}/v1/blocks/${height}`;
   const res = await fetch(url, { headers: { Accept: "application/json" } });
   if (!res.ok) return [];
   const arr = (await res.json()) as ApiBlock[];
@@ -40,7 +40,7 @@ async function fetchBlocksAt(height: number): Promise<BlockHeaderLite[]> {
 }
 
 async function fetchTipHeight(): Promise<number> {
-  const res = await fetch(`${BACKEND}/v1/blocks/tip/height`);
+  const res = await fetch(`${BACKEND()}/v1/blocks/tip/height`);
   if (!res.ok) throw new Error(`tip ${res.status}`);
   return Number(await res.text());
 }

@@ -4,12 +4,12 @@ import { useState } from "react";
 import {
   AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from "recharts";
-import { esplora, type BlockSummary } from "@/lib/txc/esplora";
-import { formatBytes, satsToTxc } from "@/lib/txc/format";
+import { esplora, type BlockSummary } from "@/lib/isk/esplora";
+import { formatBytes, satsToIsk } from "@/lib/isk/format";
 
 type Window = "1d" | "1w" | "1m" | "3m";
 
-// TXC targets 3-min blocks → 480/day. Cap chunks so cold-window loads
+// ISK targets 3-min blocks → 480/day. Cap chunks so cold-window loads
 // stay snappy: we sample at most ~60 buckets per window.
 const WINDOW_BLOCKS: Record<Window, number> = {
   "1d": 480,
@@ -22,10 +22,10 @@ const WINDOW_LABEL: Record<Window, string> = { "1d": "Day", "1w": "Week", "1m": 
 export const Route = createFileRoute("/graphs")({
   head: () => ({
     meta: [
-      { title: "Graphs — TXC Mempool Explorer" },
-      { name: "description", content: "TEXITcoin chain charts: block sizes, fees, rewards, and tx counts over day, week, month, or 3 months." },
-      { property: "og:title", content: "TXC Graphs" },
-      { property: "og:description", content: "Charts of recent TEXITcoin chain activity." },
+      { title: "Graphs — ISK Mempool Explorer" },
+      { name: "description", content: "Iskander Coin chain charts: block sizes, fees, rewards, and tx counts over day, week, month, or 3 months." },
+      { property: "og:title", content: "ISK Graphs" },
+      { property: "og:description", content: "Charts of recent Iskander Coin chain activity." },
     ],
   }),
   component: GraphsPage,
@@ -164,27 +164,27 @@ function GraphsPage() {
             </AreaChart>
           </ChartCard>
 
-          <ChartCard title="Miner reward (TXC)">
+          <ChartCard title="Miner reward (ISK)">
             <AreaChart data={data}>
               <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" />
               <XAxis dataKey="height" stroke="var(--color-muted-foreground)" fontSize={10} />
-              <YAxis stroke="var(--color-muted-foreground)" fontSize={10} tickFormatter={(v) => satsToTxc(v)} />
+              <YAxis stroke="var(--color-muted-foreground)" fontSize={10} tickFormatter={(v) => satsToIsk(v)} />
               <Tooltip
                 contentStyle={{ background: "var(--color-popover)", border: "1px solid var(--color-border)", borderRadius: 6 }}
-                formatter={(v: number) => `${satsToTxc(Math.round(v))} TXC`}
+                formatter={(v: number) => `${satsToIsk(Math.round(v))} ISK`}
               />
               <Area type="monotone" dataKey="reward" stroke="var(--color-success)" fill="var(--color-success)" fillOpacity={0.2} />
             </AreaChart>
           </ChartCard>
 
-          <ChartCard title="Fees per block (TXC)">
+          <ChartCard title="Fees per block (ISK)">
             <AreaChart data={data}>
               <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" />
               <XAxis dataKey="height" stroke="var(--color-muted-foreground)" fontSize={10} />
-              <YAxis stroke="var(--color-muted-foreground)" fontSize={10} tickFormatter={(v) => satsToTxc(v)} />
+              <YAxis stroke="var(--color-muted-foreground)" fontSize={10} tickFormatter={(v) => satsToIsk(v)} />
               <Tooltip
                 contentStyle={{ background: "var(--color-popover)", border: "1px solid var(--color-border)", borderRadius: 6 }}
-                formatter={(v: number) => `${satsToTxc(Math.round(v))} TXC`}
+                formatter={(v: number) => `${satsToIsk(Math.round(v))} ISK`}
               />
               <Area type="monotone" dataKey="fees" stroke="var(--color-fee-6)" fill="var(--color-fee-6)" fillOpacity={0.2} />
             </AreaChart>

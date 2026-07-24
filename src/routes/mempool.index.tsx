@@ -1,18 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useMempoolFeed } from "@/lib/txc/ws";
-import { esplora } from "@/lib/txc/esplora";
+import { useMempoolFeed } from "@/lib/isk/ws";
+import { esplora } from "@/lib/isk/esplora";
 import { MempoolBlocksViz } from "@/components/explorer/MempoolBlocksViz";
 import { FeeGauge } from "@/components/explorer/FeeGauge";
 import { StatTile } from "@/components/explorer/StatTile";
-import { formatBytes, formatNumber, satsToTxc, shortHash } from "@/lib/txc/format";
+import { formatBytes, formatNumber, satsToIsk, shortHash } from "@/lib/isk/format";
 import { Activity, Clock, Zap } from "lucide-react";
 
 export const Route = createFileRoute("/mempool/")({
   head: () => ({
     meta: [
-      { title: "Mempool — Live unconfirmed TXC transactions" },
-      { name: "description", content: "What's currently in the TEXITcoin mempool: projected blocks, fee histogram, and the most recent unconfirmed transactions." },
+      { title: "Mempool — Live unconfirmed ISK transactions" },
+      { name: "description", content: "What's currently in the Iskander Coin mempool: projected blocks, fee histogram, and the most recent unconfirmed transactions." },
     ],
   }),
   component: MempoolPage,
@@ -55,7 +55,7 @@ function MempoolPage() {
             What's <span className="text-primary">in the mempool</span> right now
           </h1>
           <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
-            Transactions broadcast to the TXC network but not yet confirmed in a block.
+            Transactions broadcast to the ISK network but not yet confirmed in a block.
             Refreshes every few seconds.
           </p>
         </div>
@@ -78,7 +78,7 @@ function MempoolPage() {
         />
         <StatTile
           label="Total fees waiting"
-          value={feed.mempool ? `${satsToTxc(feed.mempool.total_fee)} TXC` : "—"}
+          value={feed.mempool ? `${satsToIsk(feed.mempool.total_fee)} ISK` : "—"}
           hint="if all confirmed"
         />
         <StatTile
@@ -163,7 +163,7 @@ function MempoolPage() {
                   <div className="flex items-center gap-4 flex-shrink-0 font-mono">
                     <span className="text-muted-foreground">{t.vsize} vB</span>
                     <span className="text-accent">{feeRate.toFixed(2)} sat/vB</span>
-                    <span className="text-foreground">{satsToTxc(t.value)} TXC</span>
+                    <span className="text-foreground">{satsToIsk(t.value)} ISK</span>
                   </div>
                 </Link>
               );

@@ -1,6 +1,6 @@
-# Builds texitcoind from source. Two-stage so the final image stays small.
+# Builds iskandercoind from source. Two-stage so the final image stays small.
 # Override the git ref at build time:
-#   docker build --build-arg GIT_REF=v0.21.x ./texitcoind
+#   docker build --build-arg GIT_REF=v0.21.x ./iskandercoind
 
 ARG GIT_REF=master
 
@@ -16,15 +16,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
-RUN git clone --depth 1 --branch "${GIT_REF}" https://github.com/texitcoin/texitcoin.git . \
- || git clone https://github.com/texitcoin/texitcoin.git . && git checkout "${GIT_REF}"
+RUN git clone --depth 1 --branch "${GIT_REF}" https://github.com/iskandercoin/iskandercoin.git . \
+ || git clone https://github.com/iskandercoin/iskandercoin.git . && git checkout "${GIT_REF}"
 
 # Standard autotools build. Disable wallet+GUI; we only need the node + RPC.
 RUN ./autogen.sh \
  && ./configure --disable-tests --disable-bench --disable-gui-tests \
                 --without-gui --with-incompatible-bdb \
  && make -j"$(nproc)" \
- && strip src/texitcoind src/texitcoin-cli
+ && strip src/iskandercoind src/iskandercoin-cli
 
 FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -32,13 +32,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libboost-system1.74.0 libboost-filesystem1.74.0 libboost-thread1.74.0 \
       libsqlite3-0 libzmq5 libdb5.3++ ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
-    && useradd -m -u 1000 -s /bin/bash txc
+    && useradd -m -u 1000 -s /bin/bash isk
 
-COPY --from=build /src/src/texitcoind /usr/local/bin/texitcoind
-COPY --from=build /src/src/texitcoin-cli /usr/local/bin/texitcoin-cli
+COPY --from=build /src/src/iskandercoind /usr/local/bin/iskandercoind
+COPY --from=build /src/src/iskandercoin-cli /usr/local/bin/iskandercoin-cli
 
-USER txc
-WORKDIR /home/txc
+USER isk
+WORKDIR /home/isk
 EXPOSE 8332 8333
 
-CMD ["texitcoind", "-printtoconsole", "-conf=/home/txc/.texitcoin/texitcoin.conf"]
+CMD ["iskandercoind", "-printtoconsole", "-conf=/home/isk/.iskandercoin/iskandercoin.conf"]

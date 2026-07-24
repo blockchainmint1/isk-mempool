@@ -6,7 +6,7 @@ export const Route = createFileRoute("/api/v1/mempool/")({
   server: {
     handlers: {
       OPTIONS: optionsHandler,
-      GET: async () => proxy("/v1/mempool", { cacheSeconds: 5 }),
+      GET: async () => proxy("/mempool", { cacheSeconds: 5 }),
     },
   },
 });

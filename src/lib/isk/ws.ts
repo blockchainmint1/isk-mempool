@@ -1,6 +1,6 @@
 // Live feed for the explorer.
 //
-// Tries the mempool.space-style WebSocket at wss://mempool.texitcoin.org/api/v1/ws.
+// Tries the mempool.space-style WebSocket at wss://mempool.iskandercoin.com/api/v1/ws.
 // If it fails / closes / never opens, transparently falls back to polling the
 // REST endpoints every 10s. Either way, downstream subscribers see the same
 // `MempoolFeedSnapshot` shape and re-render via TanStack Query invalidation.
@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { esplora } from "./esplora";
-import { TXC_WS_URL } from "./network";
+import { ISK_WS_URL } from "./network";
 import type { BlockSummary, FeeRecommendations, MempoolBlock, MempoolInfo } from "./esplora";
 
 export type FeedStatus = "connecting" | "live" | "polling" | "offline";
@@ -91,7 +91,7 @@ export function useMempoolFeed(): MempoolFeedSnapshot {
 
     function tryWs() {
       try {
-        const ws = new WebSocket(TXC_WS_URL);
+        const ws = new WebSocket(ISK_WS_URL);
         wsRef.current = ws;
         const openTimer = setTimeout(() => {
           if (!wsAlive) {

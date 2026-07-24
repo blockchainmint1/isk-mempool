@@ -66,8 +66,8 @@ export function difficultyFromChunks(chunks: BlockHeaderLite[][]): DifficultySam
 
 export type Window = "1d" | "1w" | "1m" | "3m" | "1y";
 
-/** TXC targets 3-min blocks. */
-export const TXC_BLOCKS_PER_DAY = 480;
+/** ISK targets 3-min blocks. */
+export const ISK_BLOCKS_PER_DAY = 480;
 
 /**
  * For a given time window, return the heights we should sample.
@@ -79,7 +79,7 @@ export const TXC_BLOCKS_PER_DAY = 480;
  */
 export function sampleHeights(tip: number, window: Window): number[] {
   const days: Record<Window, number> = { "1d": 1, "1w": 7, "1m": 30, "3m": 90, "1y": 365 };
-  const totalBlocks = days[window] * TXC_BLOCKS_PER_DAY;
+  const totalBlocks = days[window] * ISK_BLOCKS_PER_DAY;
   const maxSamples = 60;
   const step = Math.max(15, Math.floor(totalBlocks / maxSamples));
   const heights: number[] = [];

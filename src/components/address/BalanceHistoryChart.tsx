@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import type { Tx } from "@/lib/txc/esplora";
-import { satsToTxc } from "@/lib/txc/format";
+import type { Tx } from "@/lib/isk/esplora";
+import { satsToIsk } from "@/lib/isk/format";
 
 interface HistoryPoint {
   t: number;
-  balance: number; // TXC (decimal)
+  balance: number; // ISK (decimal)
 }
 
 interface IndexerResponse {
@@ -161,7 +161,7 @@ export function BalanceHistoryChart({
             <Tooltip
               contentStyle={{ background: "var(--color-surface)", border: "1px solid var(--color-border)", borderRadius: 6, fontSize: 12 }}
               labelFormatter={(v) => new Date((v as number) * 1000).toLocaleString()}
-              formatter={(v: number) => [`${satsToTxc(Math.round(v * 1e8))} TXC`, "Balance"]}
+              formatter={(v: number) => [`${satsToIsk(Math.round(v * 1e8))} ISK`, "Balance"]}
             />
             <Area type="monotone" dataKey="balance" stroke="var(--color-primary)" strokeWidth={2} fill="url(#balGrad)" />
           </AreaChart>

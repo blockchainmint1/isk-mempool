@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { optionsHandler, jsonResponse, errorResponse } from "@/lib/api/cors";
+import { indexerUrl } from "@/lib/api/backend";
 
-// Real TEXITcoin circulating supply — sum of every unspent output currently
+
+// Real Iskander Coin circulating supply — sum of every unspent output currently
 // tracked by our indexer (the `balances` table). The previous version of
-// this endpoint returned a Bitcoin-style halving approximation (50 TXC start,
-// 210k-block halvings, 21M cap) which is NOT the TEXITcoin emission and
+// this endpoint returned a Bitcoin-style halving approximation (50 ISK start,
+// 210k-block halvings, 21M cap) which is NOT the Iskander Coin emission and
 // produced badly wrong numbers.
 //
 // Upstream: our indexer exposes GET /address/_supply through nginx at
@@ -17,9 +19,10 @@ export const Route = createFileRoute("/api/v1/supply")({
       GET: async () => {
         try {
           const res = await fetch(
-            "https://api.mempool.texitcoin.org/api/v1/address/_supply",
+            `${indexerUrl()}/v1/address/_supply`,
             { headers: { accept: "application/json" } },
           );
+
           if (!res.ok) return errorResponse("Upstream supply unavailable", 502);
           const data = (await res.json()) as {
             computed_at: number;
@@ -38,7 +41,7 @@ export const Route = createFileRoute("/api/v1/supply")({
               utxo_count: data.utxo_count,
               computed_at: data.computed_at,
               source: "indexer:utxo-set",
-              note: "Sum of every unspent output currently tracked by the TEXITcoin indexer.",
+              note: "Sum of every unspent output currently tracked by the Iskander Coin indexer.",
             },
             { headers: { "Cache-Control": "public, max-age=30, s-maxage=30" } },
           );

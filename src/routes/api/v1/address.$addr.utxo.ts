@@ -8,7 +8,7 @@ export const Route = createFileRoute("/api/v1/address/$addr/utxo")({
       OPTIONS: optionsHandler,
       GET: async ({ params }) => {
         if (!/^[A-Za-z0-9]{14,120}$/.test(params.addr)) return errorResponse("Invalid address", 400);
-        return proxy(`/v1/address/${params.addr}/utxo`, { cacheSeconds: 5 });
+        return proxy(`/address/${params.addr}/utxo`, { cacheSeconds: 5 });
       },
     },
   },

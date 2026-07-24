@@ -6,16 +6,16 @@ import { REST_GROUPS, WS_GROUPS, type EndpointGroup } from "@/lib/docs/api-spec"
 export const Route = createFileRoute("/docs")({
   head: () => ({
     meta: [
-      { title: "API Docs — TXC Mempool" },
-      { name: "description", content: "Public REST and WebSocket API for the TEXITcoin block explorer. Drop-in compatible with mempool.space patterns." },
-      { property: "og:title", content: "TXC Mempool — Public API" },
-      { property: "og:description", content: "REST + WebSocket endpoints for chain tip, blocks, transactions, addresses, mempool, fees, mining, and TXC-only extras (price, supply, Omni decoding)." },
+      { title: "API Docs — ISK Mempool" },
+      { name: "description", content: "Public REST and WebSocket API for the Iskander Coin block explorer. Drop-in compatible with mempool.space patterns." },
+      { property: "og:title", content: "ISK Mempool — Public API" },
+      { property: "og:description", content: "REST + WebSocket endpoints for chain tip, blocks, transactions, addresses, mempool, fees, mining, and ISK-only extras (price, supply, Omni decoding)." },
     ],
   }),
   component: DocsPage,
 });
 
-const ORIGIN = "https://api.mempool.texitcoin.org";
+const ORIGIN = "https://mempool.iskandercoin.com";
 
 function DocsPage() {
   const [tab, setTab] = useState<"rest" | "ws">("rest");
@@ -24,18 +24,18 @@ function DocsPage() {
     <div className="max-w-7xl mx-auto px-4 py-6">
       <div className="mb-6">
         <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Developers</div>
-        <h1 className="font-display text-3xl md:text-4xl font-semibold mt-1">TXC Mempool API</h1>
+        <h1 className="font-display text-3xl md:text-4xl font-semibold mt-1">ISK Mempool API</h1>
         <p className="mt-2 text-sm text-muted-foreground max-w-3xl">
           Free, open, no API key required. Drop-in compatible with{" "}
           <a href="https://mempool.space/docs/api" target="_blank" rel="noreferrer" className="text-accent hover:underline">
             mempool.space
           </a>{" "}
           patterns. The block explorer you see at{" "}
-          <a href="https://mempool.texitcoin.org" className="text-accent hover:underline">mempool.texitcoin.org</a>{" "}
+          <a href="https://mempool.iskandercoin.com" className="text-accent hover:underline">mempool.iskandercoin.com</a>{" "}
           is a frontend that reads from this API. Point your own client or wallet at{" "}
           <span className="font-mono text-foreground">{ORIGIN}</span> and you're done.
           Rate-limited per IP at the edge; please cache aggressively. Need higher limits or want to mirror the data?{" "}
-          <a href="mailto:hello@texitcoin.org" className="text-accent hover:underline">Get in touch</a>.
+          <a href="mailto:hello@iskandercoin.com" className="text-accent hover:underline">Get in touch</a>.
         </p>
         <div className="mt-4 inline-flex rounded-md border border-border surface-2 p-1 text-xs">
           <button
