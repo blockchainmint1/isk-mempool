@@ -18,49 +18,52 @@ interface CacheEntry {
 const g = globalThis as any;
 g.__iskPriceCache = g.__iskPriceCache as CacheEntry | undefined;
 
-async function fetchFromCmc(apiKey: string): Promise<IskPrice> {
-  const url =
-    "https://pro-api.coinmarketcap.com/v2/cryptocurrency/quotes/latest?symbol=ISK&convert=USD";
-  const res = await fetch(url, {
-    headers: { "X-CMC_PRO_API_KEY": apiKey, Accept: "application/json" },
-  });
-  if (!res.ok) throw new Error(`CMC ${res.status}: ${await res.text()}`);
-  const json = (await res.json()) as {
-    data: Record<string, Array<{
-      name: string;
-      symbol: string;
-      slug?: string;
-      quote: { USD: { price: number; percent_change_24h: number; market_cap: number; volume_24h: number; last_updated: string } };
-    }>>;
-  };
-  const arr = json.data?.ISK;
-  // Find Iskander Coin specifically (CMC may return multiple ISK tickers).
-  const entry =
-    arr?.find((e) => /texit/i.test(e.name) || e.slug === "iskandercoin") ?? arr?.[0];
-  if (!entry) throw new Error("ISK not found in CMC response");
-  const q = entry.quote.USD;
+// ISK trades on BitMart as the spot pair `ISK$_USDT`.
+const BITMART_SYMBOL = "ISK$_USDT";
+const BITMART_URL = `https://api-cloud.bitmart.com/spot/quotation/v3/ticker?symbol=${encodeURIComponent(BITMART_SYMBOL)}`;
+
+interface BitmartTicker {
+  symbol: string;
+  last: string;
+  open_24h: string;
+  high_24h: string;
+  low_24h: string;
+  fluctuation: string; // fractional change over 24h, e.g. "-0.14077"
+  v_24h: string; // base volume
+  qv_24h: string; // quote (USDT) volume
+  ts: string;
+}
+
+async function fetchFromBitmart(): Promise<IskPrice> {
+  const res = await fetch(BITMART_URL, { headers: { Accept: "application/json" } });
+  if (!res.ok) throw new Error(`BitMart ${res.status}: ${await res.text()}`);
+  const json = (await res.json()) as { code: number; message?: string; data?: BitmartTicker };
+  const d = json.data;
+  if (!d || !d.last) throw new Error(`BitMart returned no ticker for ${BITMART_SYMBOL}`);
+
+  const usd = Number(d.last);
+  const fluctuation = Number(d.fluctuation);
   return {
-    usd: q.price,
+    usd,
     btc: 0,
-    change24h: q.percent_change_24h,
-    marketCap: q.market_cap,
-    volume24h: q.volume_24h,
-    updatedAt: q.last_updated,
-    source: "coinmarketcap",
+    change24h: Number.isFinite(fluctuation) ? fluctuation * 100 : 0,
+    // No circulating-supply feed on the exchange endpoint; supply-derived
+    // market cap is computed separately from /api/v1/supply.
+    marketCap: 0,
+    volume24h: Number(d.qv_24h) || 0,
+    updatedAt: new Date(Number(d.ts) || Date.now()).toISOString(),
+    source: "bitmart",
   };
 }
 
 export const getIskPrice = createServerFn({ method: "GET" }).handler(
   async (): Promise<IskPrice | null> => {
-    const apiKey = process.env.CMC_API_KEY;
-    if (!apiKey) return null;
-
     const now = Date.now();
     const cached = g.__iskPriceCache as CacheEntry | undefined;
     if (cached && now - cached.fetchedAt < 60_000) return cached.data;
 
     try {
-      const data = await fetchFromCmc(apiKey);
+      const data = await fetchFromBitmart();
       g.__iskPriceCache = { data, fetchedAt: now };
       return data;
     } catch (e) {
