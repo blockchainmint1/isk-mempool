@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as RichlistRouteImport } from './routes/richlist'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as MiningRouteImport } from './routes/mining'
 import { Route as MempoolRouteImport } from './routes/mempool'
 import { Route as ManifestoRouteImport } from './routes/manifesto'
@@ -85,6 +86,11 @@ const TermsRoute = TermsRouteImport.update({
 const RichlistRoute = RichlistRouteImport.update({
   id: '/richlist',
   path: '/richlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MiningRoute = MiningRouteImport.update({
@@ -426,6 +432,7 @@ export interface FileRoutesByFullPath {
   '/manifesto': typeof ManifestoRoute
   '/mempool': typeof MempoolRouteWithChildren
   '/mining': typeof MiningRoute
+  '/privacy': typeof PrivacyRoute
   '/richlist': typeof RichlistRoute
   '/terms': typeof TermsRoute
   '/address/$addr': typeof AddressAddrRoute
@@ -494,6 +501,7 @@ export interface FileRoutesByTo {
   '/graphs': typeof GraphsRoute
   '/manifesto': typeof ManifestoRoute
   '/mining': typeof MiningRoute
+  '/privacy': typeof PrivacyRoute
   '/richlist': typeof RichlistRoute
   '/terms': typeof TermsRoute
   '/address/$addr': typeof AddressAddrRoute
@@ -564,6 +572,7 @@ export interface FileRoutesById {
   '/manifesto': typeof ManifestoRoute
   '/mempool': typeof MempoolRouteWithChildren
   '/mining': typeof MiningRoute
+  '/privacy': typeof PrivacyRoute
   '/richlist': typeof RichlistRoute
   '/terms': typeof TermsRoute
   '/address/$addr': typeof AddressAddrRoute
@@ -635,6 +644,7 @@ export interface FileRouteTypes {
     | '/manifesto'
     | '/mempool'
     | '/mining'
+    | '/privacy'
     | '/richlist'
     | '/terms'
     | '/address/$addr'
@@ -703,6 +713,7 @@ export interface FileRouteTypes {
     | '/graphs'
     | '/manifesto'
     | '/mining'
+    | '/privacy'
     | '/richlist'
     | '/terms'
     | '/address/$addr'
@@ -772,6 +783,7 @@ export interface FileRouteTypes {
     | '/manifesto'
     | '/mempool'
     | '/mining'
+    | '/privacy'
     | '/richlist'
     | '/terms'
     | '/address/$addr'
@@ -842,6 +854,7 @@ export interface RootRouteChildren {
   ManifestoRoute: typeof ManifestoRoute
   MempoolRoute: typeof MempoolRouteWithChildren
   MiningRoute: typeof MiningRoute
+  PrivacyRoute: typeof PrivacyRoute
   RichlistRoute: typeof RichlistRoute
   TermsRoute: typeof TermsRoute
   AddressAddrRoute: typeof AddressAddrRoute
@@ -897,6 +910,13 @@ declare module '@tanstack/react-router' {
       path: '/richlist'
       fullPath: '/richlist'
       preLoaderRoute: typeof RichlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mining': {
@@ -1481,6 +1501,7 @@ const rootRouteChildren: RootRouteChildren = {
   ManifestoRoute: ManifestoRoute,
   MempoolRoute: MempoolRouteWithChildren,
   MiningRoute: MiningRoute,
+  PrivacyRoute: PrivacyRoute,
   RichlistRoute: RichlistRoute,
   TermsRoute: TermsRoute,
   AddressAddrRoute: AddressAddrRoute,
