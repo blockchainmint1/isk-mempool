@@ -14,6 +14,16 @@ export const ISK_NETWORK = {
 } as const;
 
 // Our own backend (mempool-api + custom indexer behind nginx on EC2).
-export const ISK_API_BASE = "https://api.mempool.iskandercoin.com/api";
-export const ISK_WS_URL = "wss://api.mempool.iskandercoin.com/api/v1/ws";
+// Override per-environment with VITE_ISK_API_BASE / VITE_ISK_WS_URL.
+const envBase = import.meta.env.VITE_ISK_API_BASE as string | undefined;
+const envWs = import.meta.env.VITE_ISK_WS_URL as string | undefined;
+
+export const ISK_API_BASE = envBase || "https://mempool.iskandercoin.com/api";
+export const ISK_WS_URL = envWs || "wss://mempool.iskandercoin.com/api/v1/ws";
+
+// Custom indexer host (richlist / supply / address extras). Lives on the
+// dedicated EC2 API box; falls back to the main backend host.
+export const ISK_INDEXER_BASE =
+  (import.meta.env.VITE_ISK_INDEXER_BASE as string | undefined) || ISK_API_BASE;
+
 
