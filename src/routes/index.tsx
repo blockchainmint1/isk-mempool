@@ -128,9 +128,9 @@ function Dashboard() {
           hint={diff.data && diff.data.remainingTime > 0 ? `in ~${Math.round(diff.data.remainingTime / 3600)}h` : ""}
         />
         <StatTile
-          label="Mined in"
-          value="Texas"
-          hint="by individuals · 3-min blocks"
+          label="Chain"
+          value="Iskander"
+          hint="Omni Layer 2 · 3-min blocks"
         />
       </section>
 
