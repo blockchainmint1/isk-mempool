@@ -64,7 +64,7 @@ export function SearchBar({ variant = "header", autoFocus = false }: Props) {
           autoFocus={autoFocus}
           value={value}
           onChange={(e) => { setValue(e.target.value); setErr(null); }}
-          placeholder="Search block height, hash, txid, or address (T… or isk1…)"
+          placeholder="Search block height, hash, txid, or address (K… or isk1…)"
           className={
             isHero
               ? "w-full pl-10 pr-28 py-3.5 rounded-md surface-2 border border-border focus:border-primary focus:outline-none font-mono text-sm"
