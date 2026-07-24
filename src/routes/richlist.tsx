@@ -25,7 +25,7 @@ export const Route = createFileRoute("/richlist")({
 
 const SAT = 100_000_000;
 
-function fmtTxc(sats: number) {
+function fmtIsk(sats: number) {
   const isk = sats / SAT;
   return isk.toLocaleString(undefined, { maximumFractionDigits: 8 });
 }
@@ -66,7 +66,7 @@ function RichlistPage() {
           <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-muted-foreground font-mono">
             <span>indexed tip: <span className="text-foreground">#{data.indexed_tip.toLocaleString()}</span></span>
             <span>updated: <span className="text-foreground">{fmtAgo(data.computed_at)}</span></span>
-            <span>top {data.total_entries} total: <span className="text-foreground">{fmtTxc(total)} ISK</span></span>
+            <span>top {data.total_entries} total: <span className="text-foreground">{fmtIsk(total)} ISK</span></span>
           </div>
         )}
       </div>
@@ -106,7 +106,7 @@ function RichlistPage() {
                         <ExternalLink className="size-3 shrink-0 opacity-60" />
                       </Link>
                     </td>
-                    <td className="px-3 py-2 text-right font-mono tabular-nums">{fmtTxc(e.balance)}</td>
+                    <td className="px-3 py-2 text-right font-mono tabular-nums">{fmtIsk(e.balance)}</td>
                     <td className="px-3 py-2 text-right font-mono tabular-nums text-muted-foreground hidden sm:table-cell">
                       {e.utxo_count.toLocaleString()}
                     </td>
