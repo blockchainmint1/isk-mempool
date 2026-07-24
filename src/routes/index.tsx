@@ -147,7 +147,7 @@ function Dashboard() {
             transactions currently in the mempool, bucketed by fee rate. The strip on
             the right is the most recent <strong className="text-foreground">confirmed blocks</strong>.
             Click any block to see its txs, click any tx to see inputs/outputs, and
-            paste a ISK address (starting with <span className="font-mono">T</span>) in
+            paste an ISK address (starting with <span className="font-mono">K</span>) in
             the search bar to see history. <strong className="text-foreground">Omni-Layer</strong> token
             operations (POP, ImagineNation tokens, anything using <span className="font-mono">"omni"</span> OP_RETURN)
             are decoded automatically on the transaction page.
