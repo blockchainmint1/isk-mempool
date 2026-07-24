@@ -15,7 +15,7 @@ export const Route = createFileRoute("/docs")({
   component: DocsPage,
 });
 
-const ORIGIN = "https://api.mempool.iskandercoin.com";
+const ORIGIN = "https://mempool.iskandercoin.com";
 
 function DocsPage() {
   const [tab, setTab] = useState<"rest" | "ws">("rest");

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/api/v1/richlist")({
         const url = new URL(request.url);
         const raw = Number(url.searchParams.get("limit") ?? 100);
         const limit = Math.max(1, Math.min(500, Number.isFinite(raw) ? raw : 100));
-        return proxy(`/address/_richlist?limit=${limit}`, { cacheSeconds: 60 });
+        return proxy(`/address/_richlist?limit=${limit}`, { cacheSeconds: 60, indexer: true });
       },
     },
   },
