@@ -39,7 +39,7 @@ function ManifestoPage() {
           <strong className="text-foreground">Open by default.</strong> The chain, the Omni
           layer-2 token protocol on top of it, and the infrastructure that serves them are
           documented publicly at{" "}
-          <a href="https://texitcoin.org/build" target="_blank" rel="noreferrer" className="text-primary hover:underline">texitcoin.org/build</a>.
+          <a href="https://iskandercoin.com/build" target="_blank" rel="noreferrer" className="text-primary hover:underline">iskandercoin.com/build</a>.
         </p>
         <p>
           Iskander Coin is part of the{" "}
