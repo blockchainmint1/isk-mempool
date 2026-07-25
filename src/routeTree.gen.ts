@@ -37,6 +37,7 @@ import { Route as ApiV1PriceRouteImport } from './routes/api/v1/price'
 import { Route as ApiV1FeeEstimatesRouteImport } from './routes/api/v1/fee-estimates'
 import { Route as ApiV1DifficultyAdjustmentRouteImport } from './routes/api/v1/difficulty-adjustment'
 import { Route as ApiTxTxidRouteImport } from './routes/api/tx.$txid'
+import { Route as ApiPublicV1PricesRouteImport } from './routes/api/public/v1-prices'
 import { Route as ApiPublicPriceRouteImport } from './routes/api/public/price'
 import { Route as ApiPublicIskStackTargzRouteImport } from './routes/api/public/isk-stack-targz'
 import { Route as ApiPublicIskInstallRouteImport } from './routes/api/public/isk-install'
@@ -221,6 +222,11 @@ const ApiTxTxidRoute = ApiTxTxidRouteImport.update({
   id: '/$txid',
   path: '/$txid',
   getParentRoute: () => ApiTxRoute,
+} as any)
+const ApiPublicV1PricesRoute = ApiPublicV1PricesRouteImport.update({
+  id: '/api/public/v1-prices',
+  path: '/api/public/v1-prices',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicPriceRoute = ApiPublicPriceRouteImport.update({
   id: '/api/public/price',
@@ -468,6 +474,7 @@ export interface FileRoutesByFullPath {
   '/api/public/isk-install': typeof ApiPublicIskInstallRoute
   '/api/public/isk-stack-targz': typeof ApiPublicIskStackTargzRoute
   '/api/public/price': typeof ApiPublicPriceRoute
+  '/api/public/v1-prices': typeof ApiPublicV1PricesRoute
   '/api/tx/$txid': typeof ApiTxTxidRouteWithChildren
   '/api/v1/difficulty-adjustment': typeof ApiV1DifficultyAdjustmentRoute
   '/api/v1/fee-estimates': typeof ApiV1FeeEstimatesRoute
@@ -540,6 +547,7 @@ export interface FileRoutesByTo {
   '/api/public/isk-install': typeof ApiPublicIskInstallRoute
   '/api/public/isk-stack-targz': typeof ApiPublicIskStackTargzRoute
   '/api/public/price': typeof ApiPublicPriceRoute
+  '/api/public/v1-prices': typeof ApiPublicV1PricesRoute
   '/api/tx/$txid': typeof ApiTxTxidRouteWithChildren
   '/api/v1/difficulty-adjustment': typeof ApiV1DifficultyAdjustmentRoute
   '/api/v1/fee-estimates': typeof ApiV1FeeEstimatesRoute
@@ -614,6 +622,7 @@ export interface FileRoutesById {
   '/api/public/isk-install': typeof ApiPublicIskInstallRoute
   '/api/public/isk-stack-targz': typeof ApiPublicIskStackTargzRoute
   '/api/public/price': typeof ApiPublicPriceRoute
+  '/api/public/v1-prices': typeof ApiPublicV1PricesRoute
   '/api/tx/$txid': typeof ApiTxTxidRouteWithChildren
   '/api/v1/difficulty-adjustment': typeof ApiV1DifficultyAdjustmentRoute
   '/api/v1/fee-estimates': typeof ApiV1FeeEstimatesRoute
@@ -689,6 +698,7 @@ export interface FileRouteTypes {
     | '/api/public/isk-install'
     | '/api/public/isk-stack-targz'
     | '/api/public/price'
+    | '/api/public/v1-prices'
     | '/api/tx/$txid'
     | '/api/v1/difficulty-adjustment'
     | '/api/v1/fee-estimates'
@@ -761,6 +771,7 @@ export interface FileRouteTypes {
     | '/api/public/isk-install'
     | '/api/public/isk-stack-targz'
     | '/api/public/price'
+    | '/api/public/v1-prices'
     | '/api/tx/$txid'
     | '/api/v1/difficulty-adjustment'
     | '/api/v1/fee-estimates'
@@ -834,6 +845,7 @@ export interface FileRouteTypes {
     | '/api/public/isk-install'
     | '/api/public/isk-stack-targz'
     | '/api/public/price'
+    | '/api/public/v1-prices'
     | '/api/tx/$txid'
     | '/api/v1/difficulty-adjustment'
     | '/api/v1/fee-estimates'
@@ -907,6 +919,7 @@ export interface RootRouteChildren {
   ApiPublicIskInstallRoute: typeof ApiPublicIskInstallRoute
   ApiPublicIskStackTargzRoute: typeof ApiPublicIskStackTargzRoute
   ApiPublicPriceRoute: typeof ApiPublicPriceRoute
+  ApiPublicV1PricesRoute: typeof ApiPublicV1PricesRoute
   ApiV1DifficultyAdjustmentRoute: typeof ApiV1DifficultyAdjustmentRoute
   ApiV1FeeEstimatesRoute: typeof ApiV1FeeEstimatesRoute
   ApiV1PriceRoute: typeof ApiV1PriceRoute
@@ -1132,6 +1145,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/tx/$txid'
       preLoaderRoute: typeof ApiTxTxidRouteImport
       parentRoute: typeof ApiTxRoute
+    }
+    '/api/public/v1-prices': {
+      id: '/api/public/v1-prices'
+      path: '/api/public/v1-prices'
+      fullPath: '/api/public/v1-prices'
+      preLoaderRoute: typeof ApiPublicV1PricesRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/price': {
       id: '/api/public/price'
@@ -1578,6 +1598,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicIskInstallRoute: ApiPublicIskInstallRoute,
   ApiPublicIskStackTargzRoute: ApiPublicIskStackTargzRoute,
   ApiPublicPriceRoute: ApiPublicPriceRoute,
+  ApiPublicV1PricesRoute: ApiPublicV1PricesRoute,
   ApiV1DifficultyAdjustmentRoute: ApiV1DifficultyAdjustmentRoute,
   ApiV1FeeEstimatesRoute: ApiV1FeeEstimatesRoute,
   ApiV1PriceRoute: ApiV1PriceRoute,
