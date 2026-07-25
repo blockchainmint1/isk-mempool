@@ -15,7 +15,7 @@ export const Route = createFileRoute("/docs")({
   component: DocsPage,
 });
 
-const ORIGIN = "https://mempool.iskandercoin.com";
+const ORIGIN = "https://api.mempool.iskandercoin.com";
 
 function DocsPage() {
   const [tab, setTab] = useState<"rest" | "ws">("rest");
@@ -31,7 +31,7 @@ function DocsPage() {
             mempool.space
           </a>{" "}
           patterns. The block explorer you see at{" "}
-          <a href="https://mempool.iskandercoin.com" className="text-accent hover:underline">mempool.iskandercoin.com</a>{" "}
+          <a href="https://api.mempool.iskandercoin.com" className="text-accent hover:underline">api.mempool.iskandercoin.com</a>{" "}
           is a frontend that reads from this API. Point your own client or wallet at{" "}
           <span className="font-mono text-foreground">{ORIGIN}</span> and you're done.
           Rate-limited per IP at the edge; please cache aggressively. Need higher limits or want to mirror the data?{" "}
