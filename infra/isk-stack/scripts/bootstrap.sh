@@ -60,7 +60,9 @@ else
   echo "==> Cert already exists for ${DOMAIN}, skipping."
 fi
 
-# ---------- 5. Up ----------
+# ---------- 5. Build local images and start ----------
+echo "==> Building local indexer image..."
+docker compose --env-file .env build indexer
 echo "==> docker compose up -d"
 docker compose --env-file .env up -d
 
