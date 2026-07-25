@@ -85,8 +85,8 @@ export const REST_GROUPS: EndpointGroup[] = [
     title: "ISK extras",
     description: "Iskander Coin-specific additions on top of the mempool API.",
     endpoints: [
-      { method: "GET", path: "/api/v1/price", summary: "Live ISK price from CoinMarketCap (cached 60s).",
-        example: `{\n  "usd": 0.0961,\n  "change24h": 2.34,\n  "marketCap": 1200000,\n  "volume24h": 9421,\n  "updatedAt": "2026-06-14T10:30:00Z",\n  "source": "bitmart"\n}` },
+      { method: "GET", path: "/api/v1/prices", summary: "Live ISK price from BitMart (cached 60s). Mempool-compatible shape.",
+        example: `{\n  "time": 1784947421,\n  "USD": 0.13869206\n}` },
       { method: "GET", path: "/api/v1/supply", summary: "Approximate circulating supply derived from the emission schedule.",
         example: `{ "height": 312188, "circulating": 21300000, "max": 50000000 }` },
       { method: "GET", path: "/api/v1/omni/tx/:txid", summary: "Decoded Omni-Layer payload (if the tx contains an Omni OP_RETURN)." },
