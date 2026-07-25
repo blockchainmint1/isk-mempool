@@ -1,6 +1,6 @@
 // Live feed for the explorer.
 //
-// Tries the mempool.space-style WebSocket at wss://mempool.iskandercoin.com/api/v1/ws.
+// Tries the mempool.space-style WebSocket at wss://api.mempool.iskandercoin.com/api/v1/ws.
 // If it fails / closes / never opens, transparently falls back to polling the
 // REST endpoints every 10s. Either way, downstream subscribers see the same
 // `MempoolFeedSnapshot` shape and re-render via TanStack Query invalidation.

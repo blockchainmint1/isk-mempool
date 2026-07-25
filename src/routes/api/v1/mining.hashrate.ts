@@ -18,7 +18,7 @@ import {
   type Window,
 } from "@/lib/isk/hashrate";
 
-const BACKEND = () => process.env.ISK_API_URL || "https://mempool.iskandercoin.com/api";
+const BACKEND = () => process.env.ISK_API_URL || "https://api.mempool.iskandercoin.com/api";
 const VALID_WINDOWS: Window[] = ["1d", "1w", "1m", "3m", "1y"];
 
 interface ApiBlock {

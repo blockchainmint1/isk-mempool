@@ -98,7 +98,7 @@ export const WS_GROUPS: EndpointGroup[] = [
   {
     id: "ws-connect",
     title: "Connecting",
-    description: "Connect to the mempool-style WebSocket. Same subprotocol as mempool.space. Base URL: https://mempool.iskandercoin.com",
+    description: "Connect to the mempool-style WebSocket. Same subprotocol as mempool.space. Base URL: https://api.mempool.iskandercoin.com",
     endpoints: [
       { method: "WS", path: "wss://api.mempool.iskandercoin.com/api/v1/ws", summary: "Open a WebSocket connection." },
     ],
