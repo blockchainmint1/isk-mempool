@@ -37,6 +37,8 @@ import { Route as ApiV1PriceRouteImport } from './routes/api/v1/price'
 import { Route as ApiV1FeeEstimatesRouteImport } from './routes/api/v1/fee-estimates'
 import { Route as ApiV1DifficultyAdjustmentRouteImport } from './routes/api/v1/difficulty-adjustment'
 import { Route as ApiTxTxidRouteImport } from './routes/api/tx.$txid'
+import { Route as ApiPublicIskStackTargzRouteImport } from './routes/api/public/isk-stack-targz'
+import { Route as ApiPublicIskInstallRouteImport } from './routes/api/public/isk-install'
 import { Route as ApiMempoolTxidsRouteImport } from './routes/api/mempool.txids'
 import { Route as ApiBlocksStartHeightRouteImport } from './routes/api/blocks.$startHeight'
 import { Route as ApiBlockHashRouteImport } from './routes/api/block.$hash'
@@ -218,6 +220,16 @@ const ApiTxTxidRoute = ApiTxTxidRouteImport.update({
   id: '/$txid',
   path: '/$txid',
   getParentRoute: () => ApiTxRoute,
+} as any)
+const ApiPublicIskStackTargzRoute = ApiPublicIskStackTargzRouteImport.update({
+  id: '/api/public/isk-stack-targz',
+  path: '/api/public/isk-stack-targz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicIskInstallRoute = ApiPublicIskInstallRouteImport.update({
+  id: '/api/public/isk-install',
+  path: '/api/public/isk-install',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiMempoolTxidsRoute = ApiMempoolTxidsRouteImport.update({
   id: '/api/mempool/txids',
@@ -447,6 +459,8 @@ export interface FileRoutesByFullPath {
   '/api/block/$hash': typeof ApiBlockHashRouteWithChildren
   '/api/blocks/$startHeight': typeof ApiBlocksStartHeightRoute
   '/api/mempool/txids': typeof ApiMempoolTxidsRoute
+  '/api/public/isk-install': typeof ApiPublicIskInstallRoute
+  '/api/public/isk-stack-targz': typeof ApiPublicIskStackTargzRoute
   '/api/tx/$txid': typeof ApiTxTxidRouteWithChildren
   '/api/v1/difficulty-adjustment': typeof ApiV1DifficultyAdjustmentRoute
   '/api/v1/fee-estimates': typeof ApiV1FeeEstimatesRoute
@@ -516,6 +530,8 @@ export interface FileRoutesByTo {
   '/api/block/$hash': typeof ApiBlockHashRouteWithChildren
   '/api/blocks/$startHeight': typeof ApiBlocksStartHeightRoute
   '/api/mempool/txids': typeof ApiMempoolTxidsRoute
+  '/api/public/isk-install': typeof ApiPublicIskInstallRoute
+  '/api/public/isk-stack-targz': typeof ApiPublicIskStackTargzRoute
   '/api/tx/$txid': typeof ApiTxTxidRouteWithChildren
   '/api/v1/difficulty-adjustment': typeof ApiV1DifficultyAdjustmentRoute
   '/api/v1/fee-estimates': typeof ApiV1FeeEstimatesRoute
@@ -587,6 +603,8 @@ export interface FileRoutesById {
   '/api/block/$hash': typeof ApiBlockHashRouteWithChildren
   '/api/blocks/$startHeight': typeof ApiBlocksStartHeightRoute
   '/api/mempool/txids': typeof ApiMempoolTxidsRoute
+  '/api/public/isk-install': typeof ApiPublicIskInstallRoute
+  '/api/public/isk-stack-targz': typeof ApiPublicIskStackTargzRoute
   '/api/tx/$txid': typeof ApiTxTxidRouteWithChildren
   '/api/v1/difficulty-adjustment': typeof ApiV1DifficultyAdjustmentRoute
   '/api/v1/fee-estimates': typeof ApiV1FeeEstimatesRoute
@@ -659,6 +677,8 @@ export interface FileRouteTypes {
     | '/api/block/$hash'
     | '/api/blocks/$startHeight'
     | '/api/mempool/txids'
+    | '/api/public/isk-install'
+    | '/api/public/isk-stack-targz'
     | '/api/tx/$txid'
     | '/api/v1/difficulty-adjustment'
     | '/api/v1/fee-estimates'
@@ -728,6 +748,8 @@ export interface FileRouteTypes {
     | '/api/block/$hash'
     | '/api/blocks/$startHeight'
     | '/api/mempool/txids'
+    | '/api/public/isk-install'
+    | '/api/public/isk-stack-targz'
     | '/api/tx/$txid'
     | '/api/v1/difficulty-adjustment'
     | '/api/v1/fee-estimates'
@@ -798,6 +820,8 @@ export interface FileRouteTypes {
     | '/api/block/$hash'
     | '/api/blocks/$startHeight'
     | '/api/mempool/txids'
+    | '/api/public/isk-install'
+    | '/api/public/isk-stack-targz'
     | '/api/tx/$txid'
     | '/api/v1/difficulty-adjustment'
     | '/api/v1/fee-estimates'
@@ -868,6 +892,8 @@ export interface RootRouteChildren {
   ApiBlockHashRoute: typeof ApiBlockHashRouteWithChildren
   ApiBlocksStartHeightRoute: typeof ApiBlocksStartHeightRoute
   ApiMempoolTxidsRoute: typeof ApiMempoolTxidsRoute
+  ApiPublicIskInstallRoute: typeof ApiPublicIskInstallRoute
+  ApiPublicIskStackTargzRoute: typeof ApiPublicIskStackTargzRoute
   ApiV1DifficultyAdjustmentRoute: typeof ApiV1DifficultyAdjustmentRoute
   ApiV1FeeEstimatesRoute: typeof ApiV1FeeEstimatesRoute
   ApiV1PriceRoute: typeof ApiV1PriceRoute
@@ -1093,6 +1119,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/tx/$txid'
       preLoaderRoute: typeof ApiTxTxidRouteImport
       parentRoute: typeof ApiTxRoute
+    }
+    '/api/public/isk-stack-targz': {
+      id: '/api/public/isk-stack-targz'
+      path: '/api/public/isk-stack-targz'
+      fullPath: '/api/public/isk-stack-targz'
+      preLoaderRoute: typeof ApiPublicIskStackTargzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/isk-install': {
+      id: '/api/public/isk-install'
+      path: '/api/public/isk-install'
+      fullPath: '/api/public/isk-install'
+      preLoaderRoute: typeof ApiPublicIskInstallRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/mempool/txids': {
       id: '/api/mempool/txids'
@@ -1515,6 +1555,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiBlockHashRoute: ApiBlockHashRouteWithChildren,
   ApiBlocksStartHeightRoute: ApiBlocksStartHeightRoute,
   ApiMempoolTxidsRoute: ApiMempoolTxidsRoute,
+  ApiPublicIskInstallRoute: ApiPublicIskInstallRoute,
+  ApiPublicIskStackTargzRoute: ApiPublicIskStackTargzRoute,
   ApiV1DifficultyAdjustmentRoute: ApiV1DifficultyAdjustmentRoute,
   ApiV1FeeEstimatesRoute: ApiV1FeeEstimatesRoute,
   ApiV1PriceRoute: ApiV1PriceRoute,
