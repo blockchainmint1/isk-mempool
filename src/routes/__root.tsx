@@ -180,7 +180,7 @@ function Footer() {
           <ul className="space-y-1">
             <li><a href="https://iskandercoin.com" className="hover:text-primary" target="_blank" rel="noreferrer">iskandercoin.com</a></li>
             <li><a href="https://honest.money" className="hover:text-primary" target="_blank" rel="noreferrer">Part of the honest.money ecosystem</a></li>
-            <li><a href="https://texitcoin.org/build" className="hover:text-primary" target="_blank" rel="noreferrer">Build docs (chain + Omni L2)</a></li>
+            <li><a href="https://iskandercoin.com/build" className="hover:text-primary" target="_blank" rel="noreferrer">Build docs (chain + Omni L2)</a></li>
             <li><a href="https://cryptopop.asia/api" className="hover:text-primary" target="_blank" rel="noreferrer">L2 docs (POP)</a></li>
           </ul>
         </div>
