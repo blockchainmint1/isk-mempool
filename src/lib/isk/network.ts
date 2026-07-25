@@ -18,8 +18,8 @@ export const ISK_NETWORK = {
 const envBase = import.meta.env.VITE_ISK_API_BASE as string | undefined;
 const envWs = import.meta.env.VITE_ISK_WS_URL as string | undefined;
 
-export const ISK_API_BASE = envBase || "https://mempool.iskandercoin.com/api";
-export const ISK_WS_URL = envWs || "wss://mempool.iskandercoin.com/api/v1/ws";
+export const ISK_API_BASE = envBase || "https://api.mempool.iskandercoin.com/api";
+export const ISK_WS_URL = envWs || "wss://api.mempool.iskandercoin.com/api/v1/ws";
 
 // Custom indexer host (richlist / supply / address extras). Lives on the
 // dedicated EC2 API box; falls back to the main backend host.
