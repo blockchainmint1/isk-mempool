@@ -52,7 +52,6 @@ fi
 echo "==> RPC OK."
 
 sudo ./scripts/bootstrap.sh
-sudo docker compose up -d --build
 ./scripts/wait-for-sync.sh || true
 
 echo
