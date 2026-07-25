@@ -64,7 +64,7 @@ function AboutPage() {
       <ul className="list-disc pl-6 space-y-1 text-muted-foreground text-sm">
         <li><a href="https://iskandercoin.com" className="text-primary hover:underline" target="_blank" rel="noreferrer">iskandercoin.com</a> — chain home</li>
         <li><a href="https://honest.money" className="text-primary hover:underline" target="_blank" rel="noreferrer">honest.money</a> — the umbrella ecosystem</li>
-        <li><a href="https://mempool.iskandercoin.com" className="text-primary hover:underline" target="_blank" rel="noreferrer">api.mempool.iskandercoin.com</a> — public REST + WebSocket API</li>
+        <li><a href="https://api.mempool.iskandercoin.com" className="text-primary hover:underline" target="_blank" rel="noreferrer">api.mempool.iskandercoin.com</a> — public REST + WebSocket API</li>
         <li><a href="https://explorer.iskandercoin.com" className="text-primary hover:underline" target="_blank" rel="noreferrer">explorer.iskandercoin.com</a> — classic block explorer</li>
       </ul>
 
