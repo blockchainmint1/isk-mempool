@@ -20,7 +20,8 @@ else
   if [[ ! -d "\${TMP_ROOT}" || ! -w "\${TMP_ROOT}" ]]; then
     TMP_ROOT="/tmp"
   fi
-  TMP_TARBALL="\$(mktemp "\${TMP_ROOT%/}/isk-stack.XXXXXX.tar.gz")"
+  TMP_TARBALL="\${TMP_ROOT%/}/isk-stack.\$\$.tar.gz"
+  rm -f "\${TMP_TARBALL}"
   trap 'rm -f "\${TMP_TARBALL:-}"' EXIT
   curl -fsSL "\${STACK_URL}" -o "\${TMP_TARBALL}"
   sudo tar -xzf "\${TMP_TARBALL}" -C /opt
