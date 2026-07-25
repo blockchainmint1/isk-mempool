@@ -16,8 +16,14 @@ if [[ -f /opt/isk-stack/docker-compose.yml ]]; then
 else
   echo "==> Downloading stack from \${STACK_URL} ..."
   sudo mkdir -p /opt/isk-stack
-  curl -fsSL "\${STACK_URL}" -o /tmp/isk-stack.tar.gz
-  sudo tar -xzf /tmp/isk-stack.tar.gz -C /opt
+  TMP_ROOT="\${TMPDIR:-/var/tmp}"
+  if [[ ! -d "\${TMP_ROOT}" || ! -w "\${TMP_ROOT}" ]]; then
+    TMP_ROOT="/tmp"
+  fi
+  TMP_TARBALL="\$(mktemp "\${TMP_ROOT%/}/isk-stack.XXXXXX.tar.gz")"
+  trap 'rm -f "\${TMP_TARBALL:-}"' EXIT
+  curl -fsSL "\${STACK_URL}" -o "\${TMP_TARBALL}"
+  sudo tar -xzf "\${TMP_TARBALL}" -C /opt
   sudo chown -R "\$(whoami):\$(whoami)" /opt/isk-stack
   echo "==> Stack extracted to /opt/isk-stack."
 fi
