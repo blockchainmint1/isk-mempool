@@ -8,7 +8,7 @@ import { CORS_HEADERS, errorResponse } from "./cors";
 // Server-side override: ISK_API_URL (main backend), ISK_INDEXER_URL (custom
 // indexer host serving /address/_richlist, /address/_supply, etc.).
 const backendUrl = () =>
-  process.env.ISK_API_URL || "https://mempool.iskandercoin.com/api";
+  process.env.ISK_API_URL || "https://api.mempool.iskandercoin.com/api";
 export const indexerUrl = () =>
   process.env.ISK_INDEXER_URL || backendUrl();
 
