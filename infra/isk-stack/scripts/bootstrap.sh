@@ -34,18 +34,28 @@ if command -v ufw >/dev/null 2>&1; then
 fi
 
 # ---------- 3. Verify the host node is reachable ----------
-echo "==> Checking host iskandercoind RPC on 127.0.0.1:${RPC_PORT}..."
-if ! curl -fsS --user "${RPC_USER}:${RPC_PASSWORD}" \
-      --data-binary '{"jsonrpc":"1.0","id":"boot","method":"getblockchaininfo","params":[]}' \
-      -H 'content-type: text/plain;' "http://127.0.0.1:${RPC_PORT}/" >/dev/null; then
-  echo "!! Could not reach iskandercoind RPC. Make sure node-spinner installed it,"
-  echo "   that systemctl status iskandercoind is active, and that iskandercoin.conf has:"
-  echo "     rpcbind=0.0.0.0"
-  echo "     rpcallowip=172.17.0.0/16"
+DOCKER_GW="$(ip -4 addr show docker0 2>/dev/null | awk '/inet /{print $2}' | cut -d/ -f1 || true)"
+RPC_OK=""
+for host in 127.0.0.1 ${DOCKER_GW:-172.17.0.1}; do
+  echo "==> Checking host iskandercoind RPC on ${host}:${RPC_PORT}..."
+  if curl -fsS --max-time 5 --user "${RPC_USER}:${RPC_PASSWORD}" \
+        --data-binary '{"jsonrpc":"1.0","id":"boot","method":"getblockchaininfo","params":[]}' \
+        -H 'content-type: text/plain;' "http://${host}:${RPC_PORT}/" >/dev/null; then
+    RPC_OK="${host}"
+    break
+  fi
+done
+if [[ -z "${RPC_OK}" ]]; then
+  echo "!! Could not reach iskandercoind RPC. Make sure the daemon is running and iskandercoin.conf has:"
+  echo "     rpcbind=127.0.0.1"
+  echo "     rpcbind=${DOCKER_GW:-172.17.0.1}"
+  echo "     rpcallowip=127.0.0.1"
+  echo "     rpcallowip=172.16.0.0/12"
   echo "   (containers use the docker0 bridge to reach the host RPC.)"
   exit 1
 fi
-echo "    RPC OK"
+echo "    RPC OK via ${RPC_OK}"
+
 
 # ---------- 4. Issue TLS cert standalone (port 80 must be free) ----------
 mkdir -p data/certbot/conf data/certbot/www
