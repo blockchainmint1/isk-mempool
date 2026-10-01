@@ -19,6 +19,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Live Iskander Coin mempool, projected blocks, fee estimator, and recent blocks." },
       { property: "og:title", content: "ISK Mempool — Live Iskander Coin Block Explorer" },
       { property: "og:description", content: "Live Iskander Coin mempool, projected blocks, fee estimator, and recent blocks." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Dashboard,
