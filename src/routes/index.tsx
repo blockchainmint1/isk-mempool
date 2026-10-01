@@ -8,6 +8,7 @@ import { FeeGauge } from "@/components/explorer/FeeGauge";
 import { StatTile } from "@/components/explorer/StatTile";
 import { SearchBar } from "@/components/explorer/SearchBar";
 import { NetworkDifficultyChart } from "@/components/explorer/NetworkDifficultyChart";
+import { BlockTimeChart } from "@/components/explorer/BlockTimeChart";
 import { formatBytes, formatNumber, satsToIsk, shortHash, timeAgo } from "@/lib/isk/format";
 import { Activity, Clock, Zap } from "lucide-react";
 
@@ -18,6 +19,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Live Iskander Coin mempool, projected blocks, fee estimator, and recent blocks." },
       { property: "og:title", content: "ISK Mempool — Live Iskander Coin Block Explorer" },
       { property: "og:description", content: "Live Iskander Coin mempool, projected blocks, fee estimator, and recent blocks." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Dashboard,
@@ -70,6 +73,8 @@ function Dashboard() {
       </section>
 
       <NetworkDifficultyChart />
+
+      <BlockTimeChart />
 
       {/* Mempool + confirmed strips */}
       <section className="grid lg:grid-cols-2 gap-6">
