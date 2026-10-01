@@ -17,7 +17,12 @@ export interface PoolShare {
 
 /** Known ISK pool coinbase payout addresses. */
 export const KNOWN_POOLS: Record<string, { name: string; slug: string; link: string }> = {
-  // Add known ISK pool payout addresses here.
+  // honest.money pool — same operator as TXC; address re-encoded for ISK's 0x2d prefix.
+  KHZfQ3a2DuQ6QCRguwJ1qpNRjZfqYAWVBF: {
+    name: "honest.money",
+    slug: "honest-money",
+    link: "https://pool.honest.money",
+  },
 };
 
 export const POOL_WINDOWS = ["24h", "1w", "1m"] as const;
