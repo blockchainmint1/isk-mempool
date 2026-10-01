@@ -134,11 +134,15 @@ export const Route = createFileRoute("/api/v1/block-times")({
             .filter((b, i, arr) => i === 0 || arr[i - 1].height !== b.height);
           if (allBlocks.length < 2) return errorResponse("no block data returned from backend", 502);
 
-          const series = allBlocks.slice(1).filter((b, i) => b.height === allBlocks[i].height + 1).map((b) => ({
-            timestamp: b.timestamp,
-            height: b.height,
-            avg: Math.max(0, b.timestamp - (allBlocks.find((prev) => prev.height === b.height - 1)?.timestamp ?? b.timestamp)),
-          }));
+          const series = allBlocks.slice(1).flatMap((b, i) => {
+            const previous = allBlocks[i];
+            if (b.height !== previous.height + 1) return [];
+            return [{
+              timestamp: b.timestamp,
+              height: b.height,
+              avg: Math.max(0, b.timestamp - previous.timestamp),
+            }];
+          });
           const validSeries = series.filter((p) => p.avg < 24 * 3600);
           const all = validSeries.map((p) => p.avg);
           if (all.length === 0) return errorResponse("no intervals computed", 502);
