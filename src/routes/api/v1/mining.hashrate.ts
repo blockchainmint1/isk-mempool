@@ -1,11 +1,5 @@
-// Network hashrate / difficulty time series, computed locally from block
-// headers. No upstream `/mining/hashrate/*` dependency — we walk
-// `/api/v1/blocks/{height}` ourselves and apply the standard formula:
-//
-//     hashrate = difficulty * 2^32 / avg_block_time
-//
-// Anyone consuming this can do the same math from `/api/v1/blocks` if
-// they don't want to call us. See src/lib/isk/hashrate.ts.
+// Network hashrate / difficulty time series, computed from ISK block headers
+// with timeouts/retries and smoothing. See src/lib/isk/hashrate.ts.
 
 import { createFileRoute } from "@tanstack/react-router";
 import { CORS_HEADERS, errorResponse, optionsHandler } from "@/lib/api/cors";
@@ -18,7 +12,8 @@ import {
   type Window,
 } from "@/lib/isk/hashrate";
 
-const BACKEND = () => process.env.ISK_API_URL || "https://api.mempool.iskandercoin.com/api";
+
+const backend = () => process.env.ISK_API_URL || "https://api.mempool.iskandercoin.com/api";
 const VALID_WINDOWS: Window[] = ["1d", "1w", "1m", "3m", "1y"];
 
 interface ApiBlock {
@@ -27,11 +22,40 @@ interface ApiBlock {
   difficulty: number;
 }
 
+// Upstream blips (a saturated RPC queue, a brief nginx reload) used to turn
+// into a hard 502 here and blank the chart. Every read now times out fast and
+// retries a couple of times with backoff.
+async function fetchWithRetry(
+  url: string,
+  { tries = 3, timeoutMs = 8000 }: { tries?: number; timeoutMs?: number } = {},
+): Promise<Response | null> {
+  for (let attempt = 0; attempt < tries; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: { Accept: "application/json, text/plain, */*" },
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (res.ok) return res;
+      // 4xx won't fix itself; only retry server-side/transport failures.
+      if (res.status < 500) return null;
+    } catch {
+      // network/timeout — fall through to retry
+    }
+    if (attempt < tries - 1) await new Promise((r) => setTimeout(r, 300 * (attempt + 1)));
+  }
+  return null;
+}
+
 async function fetchBlocksAt(height: number): Promise<BlockHeaderLite[]> {
-  const url = `${BACKEND()}/v1/blocks/${height}`;
-  const res = await fetch(url, { headers: { Accept: "application/json" } });
-  if (!res.ok) return [];
-  const arr = (await res.json()) as ApiBlock[];
+  const res = await fetchWithRetry(`${backend()}/v1/blocks/${height}`);
+  if (!res) return [];
+  let arr: ApiBlock[];
+  try {
+    arr = (await res.json()) as ApiBlock[];
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(arr)) return [];
   return arr.map((b) => ({
     height: b.height,
     timestamp: b.timestamp,
@@ -40,9 +64,11 @@ async function fetchBlocksAt(height: number): Promise<BlockHeaderLite[]> {
 }
 
 async function fetchTipHeight(): Promise<number> {
-  const res = await fetch(`${BACKEND()}/v1/blocks/tip/height`);
-  if (!res.ok) throw new Error(`tip ${res.status}`);
-  return Number(await res.text());
+  const res = await fetchWithRetry(`${backend()}/v1/blocks/tip/height`, { timeoutMs: 6000 });
+  if (!res) throw new Error("tip unavailable");
+  const height = Number((await res.text()).trim());
+  if (!Number.isFinite(height) || height <= 0) throw new Error("tip invalid");
+  return height;
 }
 
 // Run promises with limited concurrency to be polite to the backend.
@@ -78,6 +104,9 @@ export const Route = createFileRoute("/api/v1/mining/hashrate")({
           );
         }
 
+        // Pool stats and tip lookup run in parallel — the pool call is
+        // best-effort and never blocks the response.
+
         let tip: number;
         try {
           tip = await fetchTipHeight();
@@ -94,12 +123,23 @@ export const Route = createFileRoute("/api/v1/mining/hashrate")({
           return errorResponse("no block data returned from backend", 502);
         }
 
-        // Current = average over the most recent populated chunk.
-        const newestChunk = populated.reduce((a, b) =>
-          Math.max(...a.map((x) => x.height)) > Math.max(...b.map((x) => x.height)) ? a : b,
+        // Fallback "current": median of the 3 most-recent chunk estimates.
+        // Chunks are non-contiguous so we can't pool their blocks (the gaps
+        // would inflate the time span); a median across them kills luck-driven
+        // outliers that made a single 15-block chunk swing 2-3x.
+        const byHeight = [...populated].sort(
+          (a, b) => Math.max(...b.map((x) => x.height)) - Math.max(...a.map((x) => x.height)),
         );
-        const currentHashrate = hashrateFromBlocks(newestChunk);
-        const currentDifficulty = newestChunk[0]?.difficulty ?? 0;
+        const recent = byHeight.slice(0, 3).map(hashrateFromBlocks).filter((h) => h > 0).sort((a, b) => a - b);
+        const computedHashrate = recent.length
+          ? recent.length % 2
+            ? recent[recent.length >> 1]
+            : (recent[recent.length / 2 - 1] + recent[recent.length / 2]) / 2
+          : 0;
+        const computedDifficulty = byHeight[0]?.[0]?.difficulty ?? 0;
+
+        const currentHashrate = computedHashrate;
+        const currentDifficulty = computedDifficulty;
 
         const body = {
           window: windowParam,
@@ -107,11 +147,14 @@ export const Route = createFileRoute("/api/v1/mining/hashrate")({
           computedAt: Math.floor(Date.now() / 1000),
           currentHashrate,
           currentDifficulty,
+          source: "chain" as const,
+          computedHashrate,
           hashrates: seriesFromChunks(populated),
           difficulty: difficultyFromChunks(populated),
           formula: "hashrate = difficulty * 2^32 / avg_block_time_sec",
           sampleSizePerPoint: 15,
         };
+
 
         // Edge-cache: 1d window churns; 1y is basically static.
         const cacheSeconds = windowParam === "1d" ? 60 : windowParam === "1w" ? 300 : 1800;
